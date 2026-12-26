@@ -37,6 +37,15 @@ async function replaceRows(table, ids, rows) {
 async function main() {
   const verifiedBy = await adminUserId();
   const ids = entries.map(entry => platformId(entry.id));
+  const { data: existing, error: existingError } = await db.from('platforms').select('id,name');
+  if (existingError) throw existingError;
+  const staleIds = (existing ?? [])
+    .filter(platform => !ids.includes(platform.id))
+    .map(platform => platform.id);
+  if (staleIds.length) {
+    const { error: staleError } = await db.from('platforms').delete().in('id', staleIds);
+    if (staleError) throw staleError;
+  }
   const platformRows = entries.map(entry => {
     const description = `${entry.name}. ${entry.notes}`;
     return {
@@ -118,7 +127,7 @@ async function main() {
   );
 
   const published = entries.filter(entry => entry.publication === 'published').length;
-  console.log(`Imported ${entries.length} launch-directory candidates (${published} published, ${entries.length - published} draft).`);
+  console.log(`Imported ${entries.length} launch-directory candidates (${published} published, ${entries.length - published} draft); removed ${staleIds.length} stale platform rows.`);
 }
 
 main().catch(error => {

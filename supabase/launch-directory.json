@@ -2,7 +2,7 @@
   {
     "id": "P-001",
     "name": "Halle 2 (AWM municipal second-hand store)",
-    "type": "reuse-shop",
+    "type": "municipal-store",
     "rawType": "Municipal store",
     "actions": ["buy", "donate"],
     "rawActions": ["Buy", "Donate"],
@@ -21,8 +21,22 @@
     "lastChecked": "2026-12-17",
     "notes": "City-run; also holds auctions and repair cafés. Confirm opening hours (flyer shows limited drop-off hours).",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Municipal second-hand store in Munich-Pasing for household goods, electronics, books, sports equipment and children’s items.",
+      "uk": "Міський магазин уживаних речей у районі Пазінг у Мюнхені: товари для дому, електроніка, книги, спортивне спорядження та дитячі речі.",
+      "de": "Städtisches Gebrauchtwarenkaufhaus in München-Pasing für Haushaltswaren, Elektronik, Bücher, Sportartikel und Kindersachen."
+    },
+    "restrictionExplanations": {
+      "en": "Does not take bulky waste, clothing, white goods or CRT screens",
+      "uk": "Не приймають великогабаритні відходи, одяг, велику побутову техніку та екрани з електронно-променевою трубкою.",
+      "de": "Keine Annahme von Sperrmüll, Kleidung, Haushaltsgroßgeräten oder Röhrenbildschirmen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current opening and donation drop-off hours and excluded goods."
+    ]
   },
   {
     "id": "P-002",
@@ -46,13 +60,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Also runs clothing containers. Opening hours reported in press; confirm on site.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "diakonia donation points in Munich for clothing, household goods and children’s items.",
+      "uk": "Пункти прийому пожертв diakonia у Мюнхені для одягу, товарів для дому та дитячих речей.",
+      "de": "Spendenannahmestellen der diakonia in München für Kleidung, Haushaltswaren und Kindersachen."
+    },
+    "restrictionExplanations": {
+      "en": "Check what each point accepts",
+      "uk": "Уточніть, які речі приймає кожен пункт.",
+      "de": "Prüfen Sie, welche Spenden die jeweilige Annahmestelle entgegennimmt."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm accepted goods and opening hours separately for each donation point."
+    ]
   },
   {
     "id": "P-003",
     "name": "diakonia second-hand shops (Wertstoff4, lebhaft, diakonia M7)",
-    "type": "charity",
+    "type": "charity-shop",
     "rawType": "Charity second-hand shop",
     "actions": ["buy"],
     "rawActions": ["Buy"],
@@ -70,9 +98,19 @@
     "verification": "Verified: reputable guide",
     "lastChecked": "2026-12-17",
     "notes": "Sells donated goods; funds jobs for people returning to work.",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "unknown",
+    "descriptions": {
+      "en": "Charity second-hand shops in Munich and Ebersberg selling donated clothing and household goods.",
+      "uk": "Благодійні магазини вживаних речей у Мюнхені та Еберсберзі, що продають пожертвуваний одяг і товари для дому.",
+      "de": "Gemeinnützige Secondhand-Läden in München und Ebersberg verkaufen gespendete Kleidung und Haushaltswaren."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "The raw restriction “None stated” does not confirm absence of restrictions; establish restrictions before publication.",
+      "Confirm the linked site covers all three named shops and both Munich and Ebersberg."
+    ]
   },
   {
     "id": "P-004",
@@ -96,8 +134,22 @@
     "lastChecked": "2026-12-17",
     "notes": "City refugee info (2022) points here; confirm current locations and hours.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "diakonia clothing rooms in Munich provide free clothing for people in need and accept clothing donations.",
+      "uk": "Пункти видачі одягу diakonia у Мюнхені надають безкоштовний одяг людям у скруті та приймають одяг у пожертву.",
+      "de": "Die Kleiderkammern der diakonia in München geben kostenlose Kleidung an Bedürftige aus und nehmen Kleiderspenden an."
+    },
+    "restrictionExplanations": {
+      "en": "Free clothing for people in need; check eligibility",
+      "uk": "Безкоштовний одяг надають людям у скруті; уточніть умови отримання.",
+      "de": "Kostenlose Kleidung für Bedürftige; bitte die Voraussetzungen prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "The cited city refugee information is from 2022; confirm current locations, hours and eligibility."
+    ]
   },
   {
     "id": "P-005",
@@ -121,13 +173,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Volunteer-run; confirm which locations accept donations.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Volunteer-run Red Cross clothing rooms in Munich offer clothing donations and support for eligible recipients.",
+      "uk": "Волонтерські пункти одягу Червоного Хреста у Мюнхені приймають пожертви та допомагають людям, які мають право на підтримку.",
+      "de": "Ehrenamtlich betriebene BRK-Kleiderkammern in München nehmen Kleiderspenden an und unterstützen berechtigte Empfängerinnen und Empfänger."
+    },
+    "restrictionExplanations": {
+      "en": "Receivers need proof (München-Pass, Jobcenter notice, Tafel card or organisation letter)",
+      "uk": "Для отримання потрібен документ: München-Pass, повідомлення від Jobcenter, картка Tafel або лист від організації.",
+      "de": "Für den Bezug ist ein Nachweis nötig: München-Pass, Jobcenter-Bescheid, Tafel-Ausweis oder Schreiben einer Organisation."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm eligible proof documents and which locations currently accept donations."
+    ]
   },
   {
     "id": "P-006",
     "name": "City of Munich: free clothing from the Kleiderkammern",
-    "type": "classifieds",
+    "type": "information",
     "rawType": "Information",
     "actions": ["receive"],
     "rawActions": ["Find (free clothing)"],
@@ -146,13 +212,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Good official source for the eligibility wording.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "City of Munich information on free clothing from clothing rooms and eligibility for assistance.",
+      "uk": "Інформація міста Мюнхен про безкоштовний одяг у пунктах видачі та умови отримання допомоги.",
+      "de": "Informationen der Stadt München zu kostenloser Kleidung aus Kleiderkammern und den Voraussetzungen für die Hilfe."
+    },
+    "restrictionExplanations": {
+      "en": "Eligibility rules apply",
+      "uk": "Діють умови щодо права на отримання допомоги.",
+      "de": "Es gelten Voraussetzungen für den Bezug der Hilfe."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current eligibility wording on the city page."
+    ]
   },
   {
     "id": "P-007",
     "name": "Altkleidercontainer Munich (clothing containers)",
-    "type": "charity",
+    "type": "collection-point",
     "rawType": "Collection point",
     "actions": ["donate"],
     "rawActions": ["Donate"],
@@ -171,19 +251,33 @@
     "lastChecked": "2026-12-17",
     "notes": "AWM orange containers plus charities (BRK, Caritas, diakonia, Condrobs, aktion hoffnung).",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Directory of clothing collection containers across Munich.",
+      "uk": "Каталог контейнерів для збору одягу в різних районах Мюнхена.",
+      "de": "Verzeichnis von Altkleidercontainern im Münchner Stadtgebiet."
+    },
+    "restrictionExplanations": {
+      "en": "Clean, wearable clothing; many containers are run by collectors, check the operator",
+      "uk": "Лише чистий одяг, придатний до носіння; перевірте оператора контейнера, оскільки багато з них належать збирачам текстилю.",
+      "de": "Nur saubere, tragbare Kleidung; prüfen Sie den Betreiber, da viele Container von Textilsammlern betrieben werden."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm the location count, container operators and accepted textiles; the directory does not establish that every collector is a charity."
+    ]
   },
   {
     "id": "P-008",
     "name": "München hilft Ukraine e.V.",
-    "type": "charity",
+    "type": "community-initiative",
     "rawType": "Community initiative",
     "actions": ["donate"],
     "rawActions": ["Donate"],
     "categories": ["fashion", "kids", "home"],
     "rawCategories": ["Fashion", "Kids & Baby", "Home & Furniture"],
-    "languages": ["de", "uk", "en"],
+    "languages": ["de", "uk"],
     "rawLanguages": ["German", "Ukrainian", "English (check)"],
     "coverage": "Munich",
     "direct": true,
@@ -195,20 +289,35 @@
     "verification": "Verified: reputable guide",
     "lastChecked": "2026-12-17",
     "notes": "Needs: confirm language of the site and the current in-kind list before publishing.",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Munich community initiative collecting donated goods to support Ukraine.",
+      "uk": "Мюнхенська громадська ініціатива, що збирає речі в пожертву для підтримки України.",
+      "de": "Münchner Gemeinschaftsinitiative, die Sachspenden zur Unterstützung der Ukraine sammelt."
+    },
+    "restrictionExplanations": {
+      "en": "Check the current donation list",
+      "uk": "Перевірте актуальний перелік потрібних речей для пожертв.",
+      "de": "Bitte die aktuelle Sachspendenliste prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm site languages and the current in-kind donation list before publication.",
+      "English is marked “(check)” and excluded from canonical languages."
+    ]
   },
   {
     "id": "P-009",
     "name": "GOROD Kulturzentrum München",
-    "type": "charity",
+    "type": "community-initiative",
     "rawType": "Community initiative",
     "actions": ["donate"],
     "rawActions": ["Donate"],
     "categories": ["fashion", "kids", "home"],
     "rawCategories": ["Fashion", "Kids & Baby", "Home & Furniture"],
-    "languages": ["de", "uk"],
+    "languages": ["de"],
     "rawLanguages": ["German", "Ukrainian (check)"],
     "coverage": "Munich",
     "direct": true,
@@ -221,15 +330,30 @@
     "lastChecked": "2026-12-17",
     "notes": "Ukrainian cultural centre that coordinates aid. Confirm languages and what is accepted now.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Munich cultural centre coordinating aid and donations of clothing, household goods and children’s items.",
+      "uk": "Культурний центр у Мюнхені, що координує допомогу та пожертви одягом, товарами для дому й дитячими речами.",
+      "de": "Münchner Kulturzentrum, das Hilfsangebote und Sachspenden wie Kleidung, Haushaltswaren und Kindersachen koordiniert."
+    },
+    "restrictionExplanations": {
+      "en": "Check current needs",
+      "uk": "Уточніть поточні потреби.",
+      "de": "Bitte den aktuellen Bedarf prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current accepted goods and site languages.",
+      "Ukrainian is marked “(check)” and excluded from canonical languages."
+    ]
   },
   {
     "id": "P-010",
     "name": "germany4ukraine: regional Telegram groups overview",
-    "type": "classifieds",
+    "type": "information",
     "rawType": "Information",
-    "actions": ["receive"],
+    "actions": [],
     "rawActions": ["Find (community groups)"],
     "categories": ["other"],
     "rawCategories": ["Everything else"],
@@ -245,14 +369,29 @@
     "verification": "Verified: official or city page",
     "lastChecked": "2026-12-17",
     "notes": "Government portal. Use it to find and verify Munich Telegram groups (see Next steps sheet).",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Government information portal with an overview of regional Telegram community groups in Germany.",
+      "uk": "Державний інформаційний портал з оглядом регіональних спільнот у Telegram у Німеччині.",
+      "de": "Staatliches Informationsportal mit einer Übersicht regionaler Telegram-Gruppen in Deutschland."
+    },
+    "restrictionExplanations": {
+      "en": "Munich group links must be checked one by one",
+      "uk": "Посилання на мюнхенські групи потрібно перевіряти окремо.",
+      "de": "Links zu Münchner Gruppen müssen einzeln geprüft werden."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "“Find (community groups)” does not establish a receive or buy action; actions remain empty pending review.",
+      "Check individual Munich group links and relevance before publication."
+    ]
   },
   {
     "id": "P-011",
     "name": "City of Munich: Solidarity with Ukraine",
-    "type": "classifieds",
+    "type": "information",
     "rawType": "Information",
     "actions": ["receive"],
     "rawActions": ["Find (help and clothing routes)"],
@@ -271,13 +410,23 @@
     "lastChecked": "2026-12-17",
     "notes": "Official page; directs to the diakonia clothing rooms.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "verificationState": "needs_check",
+    "restrictionStatus": "none",
+    "descriptions": {
+      "en": "City of Munich information on support for people from Ukraine, including routes to diakonia clothing rooms.",
+      "uk": "Інформація міста Мюнхен про підтримку людей з України, зокрема про звернення до пунктів видачі одягу diakonia.",
+      "de": "Informationen der Stadt München zur Unterstützung von Menschen aus der Ukraine, einschließlich Hinweisen auf die Kleiderkammern der diakonia."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "The receive action refers to the explicit clothing route, not a claim that the information portal distributes items.",
+      "Confirm the linked diakonia route remains current."
+    ]
   },
   {
     "id": "P-012",
     "name": "Kreislaufschränke München (swap cabinets)",
-    "type": "free-sharing",
+    "type": "swap-cabinet",
     "rawType": "Swap cabinet",
     "actions": ["give", "offer-swap", "receive", "find-swap"],
     "rawActions": ["Give away", "Swap", "Find"],
@@ -296,8 +445,22 @@
     "lastChecked": "2026-12-17",
     "notes": "Site has a map of all cabinets, including other initiatives.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Community cabinets in Munich for giving away, swapping and finding usable everyday items.",
+      "uk": "Громадські шафи у Мюнхені, де можна віддавати, обмінювати та знаходити придатні до використання побутові речі.",
+      "de": "Öffentliche Tauschschränke in München zum Verschenken, Tauschen und Finden brauchbarer Alltagsgegenstände."
+    },
+    "restrictionExplanations": {
+      "en": "No opening hours or proof of need; items must be in good condition",
+      "uk": "Без обмежень за годинами роботи та без підтвердження потреби в допомозі; речі мають бути в доброму стані.",
+      "de": "Keine festen Öffnungszeiten und kein Bedürftigkeitsnachweis; Gegenstände müssen in gutem Zustand sein."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current cabinet locations, access conditions and accepted items; location count is approximate."
+    ]
   },
   {
     "id": "P-013",
@@ -313,7 +476,7 @@
     "coverage": "Munich",
     "direct": true,
     "where": "Rosenheimer Straße",
-    "restrictions": "No opening hours or proof of need; items must be in good condition",
+    "restrictions": "Check whether they accept consignment",
     "rawLink": "(address only; confirm website)",
     "destination": "https://www.in-muenchen.de/?p=1111240",
     "sources": ["https://www.in-muenchen.de/?p=1111240"],
@@ -322,12 +485,27 @@
     "notes": "Kids' clothing, shoes, toys and books. Confirm opening hours and website.",
     "publication": "draft",
     "verificationState": "needs_check",
-    "restrictionStatus": "listed"
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Children’s second-hand shop on Rosenheimer Straße in Munich selling clothing, shoes, toys and books.",
+      "uk": "Магазин уживаних дитячих речей на Розенгаймер-штрасе у Мюнхені: одяг, взуття, іграшки та книги.",
+      "de": "Kinder-Secondhand-Laden in der Rosenheimer Straße in München mit Kleidung, Schuhen, Spielzeug und Büchern."
+    },
+    "restrictionExplanations": {
+      "en": "Check whether they accept consignment",
+      "uk": "Уточніть, чи приймають речі на комісійний продаж.",
+      "de": "Prüfen Sie, ob Waren in Kommission angenommen werden."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Restrictions corrected against the spreadsheet: confirm whether consignment is accepted.",
+      "No direct shop website is supplied; destination is the source guide. Confirm website, full address and opening hours before publication."
+    ]
   },
   {
     "id": "P-014",
     "name": "SchwanthalerFlöhe e.V. (children's bazaars)",
-    "type": "classifieds",
+    "type": "event-series",
     "rawType": "Event series",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -346,15 +524,29 @@
     "lastChecked": "2026-12-17",
     "notes": "Autumn bazaar was on 17 Oct 2026; next dates to confirm.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Seasonal children’s bazaars in Munich’s Schwanthalerhöhe district for buying and selling children’s items.",
+      "uk": "Сезонні дитячі базари в районі Шванталергое у Мюнхені для купівлі та продажу дитячих речей.",
+      "de": "Saisonale Kinderbasare auf der Münchner Schwanthalerhöhe zum Kaufen und Verkaufen von Kindersachen."
+    },
+    "restrictionExplanations": {
+      "en": "Seasonal events; check dates",
+      "uk": "Сезонні заходи; перевірте дати.",
+      "de": "Saisonale Veranstaltungen; bitte die Termine prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "The source notes an event on 17 October 2026; confirm upcoming dates."
+    ]
   },
   {
     "id": "P-015",
     "name": "Kindaling: flea markets in Munich (family events)",
-    "type": "classifieds",
+    "type": "event-directory",
     "rawType": "Event directory",
-    "actions": ["buy"],
+    "actions": [],
     "rawActions": ["Find (bazaars and flea markets)"],
     "categories": ["kids", "other"],
     "rawCategories": ["Kids & Baby", "Everything else"],
@@ -370,14 +562,24 @@
     "verification": "Verified: reputable guide",
     "lastChecked": "2026-12-17",
     "notes": "Directory of kids' bazaars and flea markets; dates change.",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "none",
+    "descriptions": {
+      "en": "Directory of family-friendly bazaars and flea markets in Munich.",
+      "uk": "Каталог сімейних базарів і блошиних ринків у Мюнхені.",
+      "de": "Verzeichnis familienfreundlicher Basare und Flohmärkte in München."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "“Find (bazaars and flea markets)” does not establish a buy action; actions remain empty pending review.",
+      "Confirm Munich filtering and current event dates; the cited source is a shops listing rather than the destination directory."
+    ]
   },
   {
     "id": "P-016",
     "name": "Flohmarkt Olympiapark (BRK)",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -396,13 +598,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Fridays and Saturdays outside events, per the tourist office; confirm dates before showing.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "BRK flea market at Munich’s Olympiapark for buying and selling second-hand goods.",
+      "uk": "Блошиний ринок BRK в Олімпійському парку Мюнхена для купівлі та продажу вживаних речей.",
+      "de": "BRK-Flohmarkt im Münchner Olympiapark zum Kaufen und Verkaufen gebrauchter Waren."
+    },
+    "restrictionExplanations": {
+      "en": "Seasonal; check dates; free entry",
+      "uk": "Сезонний ринок; перевірте дати. Вхід безкоштовний.",
+      "de": "Saisonaler Markt; bitte die Termine prüfen. Der Eintritt ist frei."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current market dates, event-related closures and free-entry terms before displaying a schedule."
+    ]
   },
   {
     "id": "P-017",
     "name": "Flohmarkt Riem",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -421,13 +637,27 @@
     "lastChecked": "2026-12-17",
     "notes": "One of the largest open-air flea markets in Bavaria.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Open-air flea market at Munich’s Riem exhibition grounds for buying and selling second-hand goods.",
+      "uk": "Блошиний ринок просто неба на виставковій території Рім у Мюнхені для купівлі та продажу вживаних речей.",
+      "de": "Freiluftflohmarkt auf dem Münchner Messegelände Riem zum Kaufen und Verkaufen gebrauchter Waren."
+    },
+    "restrictionExplanations": {
+      "en": "Saturdays from March to November",
+      "uk": "Щосуботи з березня до листопада.",
+      "de": "Samstags von März bis November."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm the seasonal Saturday schedule and current venue before displaying dates."
+    ]
   },
   {
     "id": "P-018",
     "name": "Antik- & Flohmarkt Daglfing",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -446,13 +676,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Listed as a recurring market.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Recurring antiques and flea market at the Munich-Daglfing harness racing track.",
+      "uk": "Регулярний антикварний і блошиний ринок на іподромі Мюнхен-Дагльфінг.",
+      "de": "Regelmäßiger Antik- und Flohmarkt an der Trabrennbahn München-Daglfing."
+    },
+    "restrictionExplanations": {
+      "en": "Check dates",
+      "uk": "Перевірте дати проведення.",
+      "de": "Bitte die Veranstaltungstermine prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm upcoming dates; the supporting article is a dated event roundup and the destination is a general guide."
+    ]
   },
   {
     "id": "P-019",
     "name": "Auer Dult (Mariahilfplatz)",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["buy"],
     "rawActions": ["Buy"],
@@ -471,13 +715,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Traditional market, not a classic flea market.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Traditional market at Mariahilfplatz in Munich with antiques and household goods.",
+      "uk": "Традиційний ринок на Маріагільфплац у Мюнхені з антикваріатом і товарами для дому.",
+      "de": "Traditioneller Markt auf dem Münchner Mariahilfplatz mit Antiquitäten und Haushaltswaren."
+    },
+    "restrictionExplanations": {
+      "en": "Three times a year; antiques and household goods",
+      "uk": "Тричі на рік; антикваріат і товари для дому.",
+      "de": "Dreimal im Jahr; Antiquitäten und Haushaltswaren."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "The raw type says flea market, but the notes describe a traditional market; review classification and confirm current dates."
+    ]
   },
   {
     "id": "P-020",
     "name": "Hofflohmärkte München (courtyard flea markets)",
-    "type": "classifieds",
+    "type": "event-series",
     "rawType": "Event series",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -496,13 +754,27 @@
     "lastChecked": "2026-12-17",
     "notes": "2026 dates exist; refresh yearly.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Courtyard flea markets across Munich neighbourhoods for buying and selling second-hand goods.",
+      "uk": "Блошині ринки у дворах різних районів Мюнхена для купівлі та продажу вживаних речей.",
+      "de": "Hofflohmärkte in verschiedenen Münchner Stadtvierteln zum Kaufen und Verkaufen gebrauchter Waren."
+    },
+    "restrictionExplanations": {
+      "en": "Check each district date",
+      "uk": "Перевірте дату для кожного району.",
+      "de": "Bitte den Termin für das jeweilige Stadtviertel prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Refresh the 2026 schedule and confirm each district’s next event date."
+    ]
   },
   {
     "id": "P-021",
     "name": "Flohmarkt Autokino Aschheim",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -521,13 +793,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Regular Saturday market, per IN München listing.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Flea market at the Aschheim drive-in cinema near Munich.",
+      "uk": "Блошиний ринок біля автокінотеатру в Ашгаймі неподалік Мюнхена.",
+      "de": "Flohmarkt am Autokino Aschheim bei München."
+    },
+    "restrictionExplanations": {
+      "en": "Saturdays; free entry",
+      "uk": "Щосуботи; вхід безкоштовний.",
+      "de": "Samstags; der Eintritt ist frei."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current Saturday dates and free-entry terms; destination is a paginated guide, not an operator page."
+    ]
   },
   {
     "id": "P-022",
     "name": "Tierheim-Flohmarkt (Munich animal shelter)",
-    "type": "classifieds",
+    "type": "flea-market",
     "rawType": "Flea market",
     "actions": ["buy"],
     "rawActions": ["Buy"],
@@ -546,15 +832,29 @@
     "lastChecked": "2026-12-17",
     "notes": "Benefits the animal shelter.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Flea market at Munich’s animal shelter, with proceeds supporting the shelter.",
+      "uk": "Блошиний ринок у мюнхенському притулку для тварин, кошти від якого йдуть на підтримку притулку.",
+      "de": "Flohmarkt am Münchner Tierheim, dessen Erlöse dem Tierheim zugutekommen."
+    },
+    "restrictionExplanations": {
+      "en": "Check dates",
+      "uk": "Перевірте дати проведення.",
+      "de": "Bitte die Veranstaltungstermine prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm upcoming dates; destination is a flea-market guide rather than the shelter’s own event page."
+    ]
   },
   {
     "id": "P-023",
     "name": "IN München: flea market calendar",
-    "type": "classifieds",
+    "type": "event-directory",
     "rawType": "Event directory",
-    "actions": ["buy"],
+    "actions": [],
     "rawActions": ["Find (flea markets)"],
     "categories": ["other"],
     "rawCategories": ["Everything else"],
@@ -570,16 +870,26 @@
     "verification": "Verified: reputable guide",
     "lastChecked": "2026-12-17",
     "notes": "Up-to-date list of market dates.",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "none",
+    "descriptions": {
+      "en": "Online calendar of flea markets in Munich.",
+      "uk": "Онлайн-календар блошиних ринків у Мюнхені.",
+      "de": "Online-Kalender für Flohmärkte in München."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "“Find (flea markets)” does not establish a buy action; actions remain empty pending review.",
+      "Confirm calendar currency before publication."
+    ]
   },
   {
     "id": "P-024",
     "name": "AWM Secondhand-Führer (second-hand guide)",
-    "type": "classifieds",
+    "type": "information",
     "rawType": "Information",
-    "actions": ["buy"],
+    "actions": [],
     "rawActions": ["Find (shops, markets, drop-offs)"],
     "categories": ["other"],
     "rawCategories": ["Everything else"],
@@ -595,14 +905,24 @@
     "verification": "Verified: reputable guide",
     "lastChecked": "2026-12-17",
     "notes": "More than 500 addresses in the guide; useful source for more entries.",
-    "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "publication": "draft",
+    "verificationState": "needs_check",
+    "restrictionStatus": "none",
+    "descriptions": {
+      "en": "AWM guide to second-hand shops, markets and donation drop-off points in Munich and surrounding districts.",
+      "uk": "Довідник AWM про магазини вживаних речей, ринки та пункти прийому пожертв у Мюнхені й навколишніх районах.",
+      "de": "AWM-Wegweiser zu Secondhand-Läden, Märkten und Spendenannahmestellen in München und den umliegenden Landkreisen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "“Find (shops, markets, drop-offs)” does not establish a buy or receive action; actions remain empty pending review.",
+      "Find the current guide and confirm its coverage and address count; destination is the AWM homepage."
+    ]
   },
   {
     "id": "P-025",
     "name": "Kleinanzeigen",
-    "type": "classifieds",
+    "type": "online-marketplace",
     "rawType": "Online marketplace",
     "actions": ["sell", "give", "offer-swap", "buy", "find-swap"],
     "rawActions": ["Sell", "Give away", "Swap", "Buy"],
@@ -621,19 +941,33 @@
     "lastChecked": "2026-12-17",
     "notes": "Has Verschenken (give away), Tauschen and Verleihen sections. Formerly eBay Kleinanzeigen (renamed May 2023).",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "German online marketplace for selling, buying, giving away and swapping goods, with a local Munich filter.",
+      "uk": "Німецький онлайн-майданчик для продажу, купівлі, безкоштовної передачі та обміну речами з фільтром за Мюнхеном.",
+      "de": "Deutscher Online-Marktplatz zum Verkaufen, Kaufen, Verschenken und Tauschen von Waren mit lokalem Filter für München."
+    },
+    "restrictionExplanations": {
+      "en": "Private sellers; beware of scams",
+      "uk": "Приватні продавці; остерігайтеся шахрайства.",
+      "de": "Private Verkäufer; Vorsicht vor Betrug."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current supported transaction modes and the Munich location filter; do not infer receiving from giving away."
+    ]
   },
   {
     "id": "P-026",
     "name": "Vinted",
-    "type": "classifieds",
+    "type": "online-marketplace",
     "rawType": "Online marketplace",
     "actions": ["sell", "give", "offer-swap", "buy", "find-swap"],
     "rawActions": ["Sell", "Buy", "Swap", "Give away"],
     "categories": ["fashion", "kids"],
     "rawCategories": ["Fashion", "Kids & Baby"],
-    "languages": ["de", "en"],
+    "languages": ["de"],
     "rawLanguages": ["German", "English (check)"],
     "coverage": "Germany and Europe",
     "direct": false,
@@ -646,13 +980,28 @@
     "lastChecked": "2026-12-17",
     "notes": "Formerly Kleiderkreisel and Mamikreisel.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online second-hand marketplace focused on clothing, accessories and children’s items.",
+      "uk": "Онлайн-майданчик уживаних речей, зосереджений на одязі, аксесуарах і дитячих товарах.",
+      "de": "Online-Secondhand-Marktplatz mit Schwerpunkt auf Kleidung, Accessoires und Kindersachen."
+    },
+    "restrictionExplanations": {
+      "en": "Mainly clothing and accessories",
+      "uk": "Переважно одяг та аксесуари.",
+      "de": "Hauptsächlich Kleidung und Accessoires."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current swap and give-away support; the cited source URL concerns Medimops rather than Vinted.",
+      "English is marked “(check)” and excluded from canonical languages."
+    ]
   },
   {
     "id": "P-027",
     "name": "eBay",
-    "type": "classifieds",
+    "type": "online-marketplace",
     "rawType": "Online marketplace",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -671,19 +1020,33 @@
     "lastChecked": "2026-12-17",
     "notes": "Local pickup filter available.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online marketplace for buying and selling goods across Germany, with a local pickup filter.",
+      "uk": "Онлайн-майданчик для купівлі та продажу товарів по всій Німеччині з фільтром самовивозу.",
+      "de": "Online-Marktplatz zum Kaufen und Verkaufen von Waren in Deutschland mit Filter für Abholung vor Ort."
+    },
+    "restrictionExplanations": {
+      "en": "Fees and shipping apply",
+      "uk": "Передбачені комісії та витрати на доставку.",
+      "de": "Gebühren und Versandkosten fallen an."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current fee and shipping terms and local pickup filtering; the cited source is a single category page."
+    ]
   },
   {
     "id": "P-028",
     "name": "Facebook Marketplace and local groups",
-    "type": "facebook",
+    "type": "online-marketplace",
     "rawType": "Online marketplace",
     "actions": ["sell", "give", "offer-swap", "buy", "find-swap"],
     "rawActions": ["Sell", "Give away", "Swap", "Buy"],
     "categories": ["kids", "fashion", "home", "electronics", "sports", "books", "other"],
     "rawCategories": ["All categories"],
-    "languages": ["de", "en", "uk", "ru"],
+    "languages": [],
     "rawLanguages": ["Many languages"],
     "coverage": "Munich",
     "direct": true,
@@ -697,12 +1060,28 @@
     "notes": "Specific Munich groups need manual curation (see Next steps).",
     "publication": "draft",
     "verificationState": "unverified",
-    "restrictionStatus": "listed"
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Facebook marketplace and community groups for local second-hand listings.",
+      "uk": "Маркетплейс Facebook і групи спільнот для місцевих оголошень про вживані речі.",
+      "de": "Facebook-Marktplatz und Gemeinschaftsgruppen für lokale Gebrauchtwarenangebote."
+    },
+    "restrictionExplanations": {
+      "en": "Group rules differ",
+      "uk": "Правила відрізняються залежно від групи.",
+      "de": "Die Regeln unterscheiden sich je nach Gruppe."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Not opened in the source; manually review the destination and curate Munich groups before publication.",
+      "“Many languages” names no specific language; canonical languages remain empty.",
+      "Confirm transaction options and rules for each selected group."
+    ]
   },
   {
     "id": "P-029",
     "name": "Mädchenflohmarkt",
-    "type": "classifieds",
+    "type": "online-marketplace",
     "rawType": "Online marketplace",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -721,13 +1100,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Single-item selling.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online second-hand marketplace for buying and selling clothing, shoes and accessories.",
+      "uk": "Онлайн-майданчик уживаних речей для купівлі та продажу одягу, взуття й аксесуарів.",
+      "de": "Online-Secondhand-Marktplatz zum Kaufen und Verkaufen von Kleidung, Schuhen und Accessoires."
+    },
+    "restrictionExplanations": {
+      "en": "Clothing, shoes and accessories",
+      "uk": "Одяг, взуття та аксесуари.",
+      "de": "Kleidung, Schuhe und Accessoires."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current listing and sale conditions for individual fashion items."
+    ]
   },
   {
     "id": "P-030",
     "name": "Momox Fashion and Momox",
-    "type": "specialist",
+    "type": "buyback",
     "rawType": "Buyback portal",
     "actions": ["sell"],
     "rawActions": ["Sell"],
@@ -746,19 +1139,33 @@
     "lastChecked": "2026-12-17",
     "notes": "Consumer advice centre lists it for books, media and clothing.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online buyback service for selling used clothing, books and media in Germany.",
+      "uk": "Онлайн-сервіс викупу вживаного одягу, книг і медіапродукції в Німеччині.",
+      "de": "Online-Ankaufsservice für gebrauchte Kleidung, Bücher und Medien in Deutschland."
+    },
+    "restrictionExplanations": {
+      "en": "Sold by the box; price set by the portal",
+      "uk": "Речі продають коробками; ціну встановлює сервіс.",
+      "de": "Verkauf kistenweise; den Preis legt das Portal fest."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current accepted categories and the source’s box-sale and portal-pricing conditions."
+    ]
   },
   {
     "id": "P-031",
     "name": "Sellpy",
-    "type": "specialist",
+    "type": "buyback",
     "rawType": "Buyback portal",
     "actions": ["sell"],
     "rawActions": ["Sell"],
     "categories": ["fashion"],
     "rawCategories": ["Fashion"],
-    "languages": ["de"],
+    "languages": [],
     "rawLanguages": ["German (check)"],
     "coverage": "Germany",
     "direct": false,
@@ -771,13 +1178,28 @@
     "lastChecked": "2026-12-17",
     "notes": "Takes clothing and fashion accessories.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online service that sells used clothing and fashion accessories on your behalf.",
+      "uk": "Онлайн-сервіс, що продає вживаний одяг і модні аксесуари від вашого імені.",
+      "de": "Online-Service, der gebrauchte Kleidung und Modeaccessoires in Ihrem Auftrag verkauft."
+    },
+    "restrictionExplanations": {
+      "en": "Sells on your behalf; check fees",
+      "uk": "Сервіс продає речі від вашого імені; перевірте комісії.",
+      "de": "Verkauf in Ihrem Auftrag; bitte die Gebühren prüfen."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "German is marked “(check)” and excluded from canonical languages.",
+      "Confirm fees and selling terms; raw type says buyback portal, while restrictions describe selling on behalf of the owner."
+    ]
   },
   {
     "id": "P-032",
     "name": "Rebuy",
-    "type": "specialist",
+    "type": "buyback",
     "rawType": "Buyback portal",
     "actions": ["sell", "buy"],
     "rawActions": ["Sell", "Buy"],
@@ -796,13 +1218,27 @@
     "lastChecked": "2026-12-17",
     "notes": "Buys electronics, books, CDs and DVDs.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online service for selling and buying used electronics, books, CDs and DVDs.",
+      "uk": "Онлайн-сервіс для продажу та купівлі вживаної електроніки, книг, CD і DVD.",
+      "de": "Online-Service zum Verkaufen und Kaufen gebrauchter Elektronik, Bücher, CDs und DVDs."
+    },
+    "restrictionExplanations": {
+      "en": "Fixed buyback price",
+      "uk": "Фіксована ціна викупу.",
+      "de": "Fester Ankaufspreis."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm accepted devices and media and current fixed-price buyback terms."
+    ]
   },
   {
     "id": "P-033",
     "name": "Medimops",
-    "type": "specialist",
+    "type": "online-shop",
     "rawType": "Online shop",
     "actions": ["buy"],
     "rawActions": ["Buy"],
@@ -821,19 +1257,28 @@
     "lastChecked": "2026-12-17",
     "notes": "Sold by Momox group (see Utopia guide).",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "none"
+    "verificationState": "needs_check",
+    "restrictionStatus": "none",
+    "descriptions": {
+      "en": "Online shop for second-hand books and media, part of the Momox group.",
+      "uk": "Онлайн-магазин уживаних книг і медіапродукції, що належить до групи Momox.",
+      "de": "Online-Shop für gebrauchte Bücher und Medien aus der Momox-Gruppe."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Confirm current catalogue and purchase terms; preserve the spreadsheet’s explicit “None” restriction value."
+    ]
   },
   {
     "id": "P-034",
     "name": "refurbed",
-    "type": "specialist",
+    "type": "refurbished",
     "rawType": "Refurbished marketplace",
     "actions": ["buy"],
     "rawActions": ["Buy"],
     "categories": ["electronics"],
     "rawCategories": ["Electronics"],
-    "languages": ["de"],
+    "languages": [],
     "rawLanguages": ["German (check)"],
     "coverage": "Germany",
     "direct": false,
@@ -846,19 +1291,34 @@
     "lastChecked": "2026-12-17",
     "notes": "Smartphones, tablets, laptops.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online marketplace for refurbished electronics, including smartphones, tablets and laptops.",
+      "uk": "Онлайн-майданчик відновленої електроніки, зокрема смартфонів, планшетів і ноутбуків.",
+      "de": "Online-Marktplatz für generalüberholte Elektronik, darunter Smartphones, Tablets und Laptops."
+    },
+    "restrictionExplanations": {
+      "en": "Refurbished devices from vetted retailers",
+      "uk": "Відновлені пристрої від перевірених продавців.",
+      "de": "Generalüberholte Geräte von geprüften Händlern."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "German is marked “(check)” and excluded from canonical languages.",
+      "Confirm current device range and the claim that retailers are vetted."
+    ]
   },
   {
     "id": "P-035",
     "name": "Back Market",
-    "type": "specialist",
+    "type": "refurbished",
     "rawType": "Refurbished marketplace",
     "actions": ["buy"],
     "rawActions": ["Buy"],
     "categories": ["electronics"],
     "rawCategories": ["Electronics"],
-    "languages": ["de"],
+    "languages": [],
     "rawLanguages": ["German (check)"],
     "coverage": "Germany",
     "direct": false,
@@ -871,8 +1331,23 @@
     "lastChecked": "2026-12-17",
     "notes": "Named in Utopia's list of best used-goods portals.",
     "publication": "published",
-    "verificationState": "verified",
-    "restrictionStatus": "listed"
+    "verificationState": "needs_check",
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Online marketplace for refurbished electronic devices.",
+      "uk": "Онлайн-майданчик відновлених електронних пристроїв.",
+      "de": "Online-Marktplatz für generalüberholte elektronische Geräte."
+    },
+    "restrictionExplanations": {
+      "en": "Refurbished devices",
+      "uk": "Відновлені пристрої.",
+      "de": "Generalüberholte Geräte."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "German is marked “(check)” and excluded from canonical languages.",
+      "Confirm the refurbished-device offer; the cited source URL concerns Medimops rather than Back Market."
+    ]
   },
   {
     "id": "P-036",
@@ -897,7 +1372,22 @@
     "notes": "Has a marketplace section; confirm Munich coverage.",
     "publication": "draft",
     "verificationState": "unverified",
-    "restrictionStatus": "listed"
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Neighbourhood network with a marketplace for giving away, swapping and selling items.",
+      "uk": "Сусідська мережа з майданчиком для безкоштовної передачі, обміну та продажу речей.",
+      "de": "Nachbarschaftsnetzwerk mit einem Marktplatz zum Verschenken, Tauschen und Verkaufen von Gegenständen."
+    },
+    "restrictionExplanations": {
+      "en": "Neighbourhood sign-up with address check",
+      "uk": "Реєстрація в сусідській мережі з перевіркою адреси.",
+      "de": "Anmeldung im Nachbarschaftsnetzwerk mit Adressprüfung."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Not opened in the source; confirm Munich neighbourhood coverage, address verification and marketplace options before publication.",
+      "Sell and give-away actions do not establish reciprocal buy or receive capabilities."
+    ]
   },
   {
     "id": "P-037",
@@ -908,7 +1398,7 @@
     "rawActions": ["Give away", "Find"],
     "categories": ["kids", "fashion", "home", "electronics", "sports", "books", "other"],
     "rawCategories": ["All categories"],
-    "languages": ["en", "de"],
+    "languages": ["en"],
     "rawLanguages": ["English", "German (check)"],
     "coverage": "Munich group to confirm",
     "direct": true,
@@ -922,6 +1412,22 @@
     "notes": "Confirm a Munich group exists before listing.",
     "publication": "draft",
     "verificationState": "unverified",
-    "restrictionStatus": "listed"
+    "restrictionStatus": "listed",
+    "descriptions": {
+      "en": "Give-away network for offering and finding free items through community groups.",
+      "uk": "Мережа спільнот для безкоштовної передачі та пошуку речей.",
+      "de": "Verschenknetzwerk zum Anbieten und Finden kostenloser Gegenstände in lokalen Gruppen."
+    },
+    "restrictionExplanations": {
+      "en": "Only free items",
+      "uk": "Лише безкоштовні речі.",
+      "de": "Nur kostenlose Gegenstände."
+    },
+    "reviewNotes": [
+      "Spreadsheet verification and lastChecked are provenance only; linked pages were not rechecked.",
+      "Not opened in the source; confirm that a Munich group exists before publication.",
+      "German is marked “(check)” and excluded from canonical languages.",
+      "The receive action reflects the explicit Find action within a free-items network; local availability remains unconfirmed."
+    ]
   }
 ]
