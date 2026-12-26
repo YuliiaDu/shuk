@@ -1,6 +1,7 @@
 'use client';
 
 import { createBrowserClient } from '@supabase/ssr';
+import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 const invalidInvite = 'This invitation or recovery link is invalid or has expired. Ask your administrator for a new link.';
@@ -91,7 +92,7 @@ export default function AcceptInvite() {
       </>}
       {error && <p className="field-error" role="alert">{error}</p>}
       {status === 'ready' && <button className="primary-button" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save password'}</button>}
-      <a href="/admin/sign-in">Back to sign in</a>
+      <Link href="/admin/sign-in">Back to sign in</Link>
     </form>
   </main>;
 }

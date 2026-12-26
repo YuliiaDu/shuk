@@ -23,7 +23,7 @@ Local and Preview must never point at the Production project. The Vercel–Supab
 | `SHUK_SIGNING_SECRET` | All | Server-only HMAC key for click receipts and visitor token hashes |
 | `CRON_SECRET` | Production | Bearer token Vercel Cron sends to `/api/internal/retention` |
 
-Never commit `.env.local`. Service-role keys are unnecessary for the app and must not be added to Vercel.
+Never commit `.env.local`. The service-role key is only for the local import script; the app and Vercel do not need it, so it must not be added to Vercel.
 
 ## Migrations and seeds
 
@@ -36,10 +36,23 @@ Migrations are append-only and timestamp-ordered. Seeds delete and recreate fixt
 
 ## Administrator provisioning
 
-1. Create the user in Supabase Auth (invite or admin API). Public signup is disabled.
+1. Invite the address with the Supabase admin API and `redirectTo` pointing at `https://<deployment>/admin/accept-invite`. Public signup is disabled.
 2. Insert `admin_memberships(user_id, active = true)` for that user.
 
-Login is at `/admin/sign-in`. Every private page and RPC rechecks membership; RLS enforces access again.
+The invitee opens the email link, chooses a password on `/admin/accept-invite`, and lands on `/admin/platforms`. Day-to-day login is at `/admin/sign-in`. Every private page and RPC rechecks membership; RLS enforces access again.
+
+`import:launch-directory` writes with the service role but is not an identity: publishing or verifying still requires a signed-in member. Never grant membership from client code or user metadata.
+
+## Directory import
+
+`supabase/launch-directory.json` is the reviewed rendering of the source spreadsheet. The script validates the shape it sends and reports conflicts instead of overwriting unsaved admin edits.
+
+```sh
+npm run import:launch-directory -- --dry-run   # report planned changes
+npm run import:launch-directory                # one atomic RPC, idempotent
+```
+
+The script requires only `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. It refuses to delete an imported platform that is missing from the JSON, skips platforms without source rows, and does nothing when a row is unchanged. Raw spreadsheet labels, source URLs and review notes live in `platform_sources`, which guest and anonymous roles cannot read; public descriptions cannot contain them. Imports never set `verified`; verification is a human action in admin.
 
 ## Retention
 

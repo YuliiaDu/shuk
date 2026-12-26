@@ -1,4 +1,4 @@
-create table public.platform_sources (
+create table if not exists public.platform_sources (
   platform_id uuid primary key references public.platforms(id) on delete cascade,
   spreadsheet_id text not null unique check (spreadsheet_id ~ '^P-[0-9]{3}$'),
   source_sheet_url text not null,
@@ -23,6 +23,7 @@ alter table public.platform_sources enable row level security;
 revoke all on public.platform_sources from anon, authenticated;
 grant select on public.platform_sources to authenticated;
 grant all on public.platform_sources to service_role;
+drop policy if exists admin_read_sources on public.platform_sources;
 create policy admin_read_sources on public.platform_sources for select to authenticated
 using (public.is_shuk_admin());
 
@@ -40,7 +41,8 @@ select p.id,m->>'spreadsheetId',
   array(select jsonb_array_elements_text(m->'sources')),m->>'verificationSource',
   (m->>'lastChecked')::date,m->>'notes',p.version + 1
 from public.platforms p cross join lateral (select p.descriptions->'importMetadata' as m) s
-where p.descriptions ? 'importMetadata';
+where p.descriptions ? 'importMetadata'
+  and not exists (select 1 from public.platform_sources s where s.platform_id = p.id);
 
 update public.platforms p set descriptions = p.descriptions - 'importMetadata',
   verification = case when p.verification = 'verified' then 'needs_check' else p.verification end,
@@ -83,20 +85,20 @@ revoke execute on function public.read_shuk_catalog() from public;
 grant execute on function public.read_shuk_catalog() to anon, authenticated;
 
 -- A bounded import is one atomic write; business mapping and translation remain in Node.
-create function public.import_directory_batch(p_rows jsonb) returns integer
+create or replace function public.import_directory_batch(p_rows jsonb) returns integer
 language plpgsql security invoker set search_path = '' as $$
 #variable_conflict use_variable
 declare
   item jsonb; p jsonb; s jsonb; current_row public.platforms%rowtype;
-  existing_source public.platform_sources%rowtype; platform_id uuid; changed integer := 0;
+  existing_source public.platform_sources%rowtype; v_platform_id uuid; changed integer := 0;
 begin
   if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) not between 1 and 500 then
     raise exception 'INVALID_IMPORT';
   end if;
   for item in select value from jsonb_array_elements(p_rows) order by value->'platform'->>'id' loop
-    p := item->'platform'; s := item->'source'; platform_id := (p->>'id')::uuid;
-    select * into current_row from public.platforms where id=platform_id for update;
-    select * into existing_source from public.platform_sources where platform_sources.platform_id=platform_id;
+    p := item->'platform'; s := item->'source'; v_platform_id := (p->>'id')::uuid;
+    select * into current_row from public.platforms where id=v_platform_id for update;
+    select * into existing_source from public.platform_sources where platform_sources.platform_id=v_platform_id;
     if current_row.id is not null then
       if existing_source.platform_id is null or existing_source.spreadsheet_id <> s->>'spreadsheet_id' then
         raise exception 'UNMANAGED_PLATFORM';
@@ -120,36 +122,36 @@ begin
     then raise exception 'INVALID_RESTRICTIONS'; end if;
 
     insert into public.platforms(id,name,type_id,destination,descriptions,publication,verification,last_checked_at,verified_by,restriction_review_status)
-    values (platform_id,p->>'name',p->>'type_id',p->>'destination',p->'descriptions',p->>'publication',p->>'verification',
+    values (v_platform_id,p->>'name',p->>'type_id',p->>'destination',p->'descriptions',p->>'publication',p->>'verification',
       (p->>'last_checked_at')::timestamptz,null,p->>'restriction_review_status')
     on conflict (id) do update set name=excluded.name,type_id=excluded.type_id,destination=excluded.destination,
       descriptions=excluded.descriptions,publication=excluded.publication,verification=excluded.verification,
       last_checked_at=excluded.last_checked_at,verified_by=null,restriction_review_status=excluded.restriction_review_status,
       version=platforms.version+1;
 
-    delete from public.platform_coverage c where c.platform_id=import_directory_batch.platform_id;
+    delete from public.platform_coverage c where c.platform_id=v_platform_id;
     insert into public.platform_coverage(platform_id,location_id,direct)
-      select platform_id,v->>'location_id',(v->>'direct')::boolean from jsonb_array_elements(item->'coverage') v;
-    delete from public.platform_languages l where l.platform_id=import_directory_batch.platform_id;
+      select v_platform_id,v->>'location_id',(v->>'direct')::boolean from jsonb_array_elements(item->'coverage') v;
+    delete from public.platform_languages l where l.platform_id=v_platform_id;
     insert into public.platform_languages(platform_id,language_id)
-      select platform_id,jsonb_array_elements_text(item->'languages');
-    delete from public.platform_capabilities c where c.platform_id=import_directory_batch.platform_id;
+      select v_platform_id,jsonb_array_elements_text(item->'languages');
+    delete from public.platform_capabilities c where c.platform_id=v_platform_id;
     insert into public.platform_capabilities(platform_id,action_id,category_id,destination)
-      select platform_id,v->>'action_id',v->>'category_id',v->>'destination' from jsonb_array_elements(item->'capabilities') v;
-    delete from public.platform_restrictions r where r.platform_id=import_directory_batch.platform_id;
+      select v_platform_id,v->>'action_id',v->>'category_id',v->>'destination' from jsonb_array_elements(item->'capabilities') v;
+    delete from public.platform_restrictions r where r.platform_id=v_platform_id;
     insert into public.platform_restrictions(platform_id,action_id,category_id,impact,subtype_note,explanations)
-      select platform_id,v->>'action_id',v->>'category_id',v->>'impact',v->>'subtype_note',v->'explanations'
+      select v_platform_id,v->>'action_id',v->>'category_id',v->>'impact',v->>'subtype_note',v->'explanations'
       from jsonb_array_elements(item->'restrictions') v;
 
     insert into public.platform_sources(platform_id,spreadsheet_id,source_sheet_url,raw_type,raw_actions,raw_categories,
       raw_languages,raw_coverage,location_detail,raw_restrictions,raw_link,source_urls,verification_source,source_last_checked,
       notes,review_notes,import_hash,imported_version)
-    values (platform_id,s->>'spreadsheet_id',s->>'source_sheet_url',s->>'raw_type',
+    values (v_platform_id,s->>'spreadsheet_id',s->>'source_sheet_url',s->>'raw_type',
       array(select jsonb_array_elements_text(s->'raw_actions')),array(select jsonb_array_elements_text(s->'raw_categories')),
       array(select jsonb_array_elements_text(s->'raw_languages')),s->>'raw_coverage',s->>'location_detail',s->>'raw_restrictions',
       s->>'raw_link',array(select jsonb_array_elements_text(s->'source_urls')),s->>'verification_source',
       (s->>'source_last_checked')::date,s->>'notes',array(select jsonb_array_elements_text(s->'review_notes')),s->>'import_hash',
-      (select version from public.platforms where id=platform_id))
+      (select version from public.platforms where id=v_platform_id))
     on conflict on constraint platform_sources_pkey do update set
       raw_type=excluded.raw_type,raw_actions=excluded.raw_actions,raw_categories=excluded.raw_categories,
       raw_languages=excluded.raw_languages,raw_coverage=excluded.raw_coverage,location_detail=excluded.location_detail,

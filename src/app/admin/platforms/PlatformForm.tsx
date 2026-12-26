@@ -24,8 +24,10 @@ export function PlatformForm({ platform, options, capabilities = [], restriction
     <div className="field"><label htmlFor="location">Location</label><select id="location" name="location" defaultValue={options.locations[0]?.id}>{options.locations.map(item => <option key={item.id} value={item.id}>{item.labels.en}</option>)}</select></div>
     <fieldset><legend>Languages</legend>{options.languages.map(item => <label key={item.id}><input type="checkbox" name="language" value={item.id} defaultChecked={languages.includes(item.id)} /> {item.labels.en}</label>)}</fieldset>
     <fieldset><legend>Actions and categories</legend>
-      {capabilities.map((capability, index) => <span key={index}><input type="hidden" name="capability" value={`${capability.action_id}|${capability.category_id}|${capability.destination ?? ''}`} /></span>)}
-      {options.actions.map(action => <div key={action.id}><strong>{action.labels.en}</strong>{options.categories.map(category => <label key={category.id}><input type="checkbox" name="capability" value={`${action.id}|${category.id}|`} defaultChecked={capabilities.some(c => c.action_id === action.id && c.category_id === category.id)} /> {category.labels.en}</label>)}</div>)}
+      {options.actions.map(action => <div key={action.id}><strong>{action.labels.en}</strong>{options.categories.map(category => {
+        const existing = capabilities.find(c => c.action_id === action.id && c.category_id === category.id);
+        return <label key={category.id}><input type="checkbox" name="capability" value={`${action.id}|${category.id}|${existing?.destination ?? ''}`} defaultChecked={Boolean(existing)} /> {category.labels.en}</label>;
+      })}</div>)}
     </fieldset>
     <fieldset><legend>Restrictions</legend>
       {restrictions.map((restriction, index) => <span key={index}><input type="hidden" name="restriction" value={`${restriction.action_id ?? ''}|${restriction.category_id ?? ''}|${restriction.impact}|${restriction.subtype_note ?? ''}|${restriction.explanations.en}|${restriction.explanations.uk}|${restriction.explanations.de}`} /></span>)}

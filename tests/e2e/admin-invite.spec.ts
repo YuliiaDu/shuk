@@ -49,7 +49,7 @@ for (const type of ['invite', 'recovery']) {
 test('invalid token is rejected and removed from browser history', async ({ page }) => {
   const { passwords } = await mockAuth(page, { invalid: true });
   await page.goto(invite());
-  await expect(page.getByRole('alert')).toContainText('invalid or has expired');
+  await expect(page.locator('.field-error[role="alert"]')).toContainText('invalid or has expired');
   await expect(page.getByLabel('New password')).toHaveCount(0);
   expect(new URL(page.url()).hash).toBe('');
   expect(passwords).toEqual([]);
@@ -57,9 +57,10 @@ test('invalid token is rejected and removed from browser history', async ({ page
 
 test('expired, incomplete and unsupported fragments fail without calling auth', async ({ page }) => {
   const { authRequests } = await mockAuth(page);
-  for (const hash of ['error=access_denied&error_code=otp_expired', 'access_token=incomplete&type=invite', 'access_token=fake&refresh_token=fake&type=signup']) {
-    await page.goto(`/admin/accept-invite#${hash}`);
-    await expect(page.getByRole('alert')).toContainText('invalid or has expired');
+  const cases = ['error=access_denied&error_code=otp_expired', 'access_token=incomplete&type=invite', 'access_token=fake&refresh_token=fake&type=signup'];
+  for (const [index, hash] of cases.entries()) {
+    await page.goto(`/admin/accept-invite?case=${index}#${hash}`);
+    await expect(page.locator('.field-error[role="alert"]')).toContainText('invalid or has expired');
     expect(new URL(page.url()).hash).toBe('');
   }
   expect(authRequests).toEqual([]);
@@ -68,7 +69,7 @@ test('expired, incomplete and unsupported fragments fail without calling auth', 
 test('missing invitation and session cannot set a password', async ({ page }) => {
   const { passwords } = await mockAuth(page);
   await page.goto('/admin/accept-invite');
-  await expect(page.getByRole('alert')).toContainText('invalid or has expired');
+  await expect(page.locator('.field-error[role="alert"]')).toContainText('invalid or has expired');
   await expect(page.getByRole('button', { name: 'Save password' })).toHaveCount(0);
   expect(passwords).toEqual([]);
 });
@@ -81,11 +82,11 @@ test('password length and confirmation are validated before any update', async (
   await page.getByLabel('New password').fill('short');
   await page.getByLabel('Confirm password').fill('short');
   await page.getByRole('button', { name: 'Save password' }).click();
-  await expect(page.getByRole('alert')).toContainText('at least 12 characters');
+  await expect(page.locator('.field-error[role="alert"]')).toContainText('at least 12 characters');
   await page.getByLabel('New password').fill('Long-test-password!');
   await page.getByLabel('Confirm password').fill('Different-password!');
   await page.getByRole('button', { name: 'Save password' }).click();
-  await expect(page.getByRole('alert')).toHaveText('Passwords do not match.');
+  await expect(page.locator('.field-error[role="alert"]')).toHaveText('Passwords do not match.');
   expect(passwords).toEqual([]);
   await page.getByLabel('Confirm password').fill('Long-test-password!');
   await page.getByRole('button', { name: 'Save password' }).click();
@@ -118,6 +119,6 @@ test('session expiry during password update shows invitation error', async ({ pa
   await page.getByLabel('New password').fill('Long-test-password!');
   await page.getByLabel('Confirm password').fill('Long-test-password!');
   await page.getByRole('button', { name: 'Save password' }).click();
-  await expect(page.getByRole('alert')).toContainText('invalid or has expired');
+  await expect(page.locator('.field-error[role="alert"]')).toContainText('invalid or has expired');
   await expect(page.getByRole('button', { name: 'Save password' })).toHaveCount(0);
 });
