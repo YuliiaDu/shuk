@@ -1,0 +1,12 @@
+.git/
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.log*
+.env*
+.vercel/
+playwright-report/
+test-results/

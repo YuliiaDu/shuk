@@ -1,0 +1,25 @@
+# SHUK
+
+Munich secondhand discovery. One Next.js app on Vercel serves the guest and admin interfaces and runs business logic on the server. Supabase provides Postgres and admin authentication, not a separate application backend.
+
+## Local setup
+
+Use Node.js 24, npm, and Docker Desktop (or Podman with a Docker-compatible socket). Start the container runtime before starting Supabase. Run commands from the repository root:
+
+```sh
+npm ci
+npx --no-install supabase start
+npx --no-install supabase db reset --local
+npx playwright install chromium
+npm run dev
+```
+
+The CLI is pinned in the lockfile. Use only disposable data for local resets and never link local validation to Production. Copy `.env.example` to `.env.local` and set the connection reported by `npx --no-install supabase status` (or an isolated development project). Also set a server-only `SHUK_SIGNING_SECRET`. Do not commit credentials. The app is available at `http://localhost:3000`.
+
+Docker is not required when validating against an isolated development project: `npx --no-install supabase db push --remote=<ref> --skip-vault` applies migrations and `npx --no-install supabase db query --remote=<ref> --file=supabase/seed.sql --yes` loads fixtures. See [docs/operations.md](./docs/operations.md).
+
+Run `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run build`, and `npm run test:e2e` (Playwright builds and serves the production bundle). Stop local containers with `npx --no-install supabase stop` when finished.
+
+## Vercel deployment boundary
+
+Reuse the existing Vercel–Supabase integration. Before deploying, verify SHUK is linked at project level and Preview and Production are mapped to different Supabase environments. Set the Production Site URL and allowlist exact callback URLs on its Supabase project; configure Preview callbacks only on the non-production project. No separate API or Supabase Edge Function deployment is needed.

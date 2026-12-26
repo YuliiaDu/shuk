@@ -1,0 +1,9 @@
+export const locales = ['en', 'uk', 'de'] as const;
+export type Locale = typeof locales[number];
+export const isLocale = (locale: string): locale is Locale => locales.some(value => value === locale);
+
+export const copy = {
+  en: { headline: ['Give things a ', 'second', ' chance'], intro: 'Tell us what you want to do. We point you to the best places in Munich.', passOn: 'Pass it on', have: 'I have something to sell, give away, swap or donate.', find: 'Find it', want: 'I am looking for something second-hand.', start: 'Start', how: 'How it works', steps: ['Choose what you want to do', 'Pick item, language, place', 'Get ranked platforms with reasons'], suggest: 'Suggest a platform', feedback: 'Feedback', language: 'Interface language' },
+  uk: { headline: ['Дайте речам ', 'другий', ' шанс'], intro: 'Розкажіть, що ви хочете зробити. Ми підкажемо найкращі місця в Мюнхені.', passOn: 'Передати далі', have: 'Маю річ, яку хочу продати, віддати, обміняти або пожертвувати.', find: 'Знайти річ', want: 'Шукаю вживану річ.', start: 'Почати', how: 'Як це працює', steps: ['Виберіть, що хочете зробити', 'Виберіть річ, мову й місце', 'Отримайте рекомендації з поясненнями'], suggest: 'Запропонувати платформу', feedback: 'Відгук', language: 'Мова інтерфейсу' },
+  de: { headline: ['Gib Dingen eine ', 'zweite', ' Chance'], intro: 'Sag uns, was du vorhast. Wir zeigen dir die besten Anlaufstellen in München.', passOn: 'Weitergeben', have: 'Ich möchte etwas verkaufen, verschenken, tauschen oder spenden.', find: 'Finden', want: 'Ich suche etwas Gebrauchtes.', start: 'Starten', how: 'So funktioniert’s', steps: ['Wähle, was du tun möchtest', 'Wähle Gegenstand, Sprache und Ort', 'Erhalte Empfehlungen mit Begründung'], suggest: 'Plattform vorschlagen', feedback: 'Feedback', language: 'Sprache der Oberfläche' },
+} satisfies Record<Locale, {headline: string[]; steps: string[]; [key: string]: string | string[]}>;
