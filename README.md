@@ -20,6 +20,10 @@ Docker is not required when validating against an isolated development project: 
 
 Run `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run build`, and `npm run test:e2e` (Playwright builds and serves the production bundle). Stop local containers with `npx --no-install supabase stop` when finished.
 
+## Styling and analytics charts
+
+The shared design tokens and existing guest/admin styles live in `src/app/globals.css`. Tailwind CSS 4 is available for incremental component work with the `tw:` prefix; Tailwind preflight is intentionally excluded so it cannot reset the existing design. Responsive variants follow the prefix, for example `tw:lg:grid-cols-2`. The admin analytics charts use Recharts and include expandable data tables as an accessible alternative.
+
 ## Vercel deployment boundary
 
 Reuse the existing Vercel–Supabase integration. Before deploying, verify SHUK is linked at project level and Preview and Production are mapped to different Supabase environments. Set the Production Site URL and allowlist exact callback URLs on its Supabase project; configure Preview callbacks only on the non-production project. No separate API or Supabase Edge Function deployment is needed.

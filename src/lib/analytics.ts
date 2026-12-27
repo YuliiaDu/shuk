@@ -31,9 +31,14 @@ export async function loadAnalytics(): Promise<AnalyticsSummary> {
   const weekAgo = now - 7 * 86_400_000;
   const monthPrefix = BERLIN_DAY.format(new Date()).slice(0, 7);
   const byDay = new Map<string, number>();
+  const today = BERLIN_DAY.format(new Date(now));
+  const todayUtc = Date.parse(`${today}T00:00:00Z`);
+  for (let offset = 13; offset >= 0; offset -= 1) {
+    byDay.set(new Date(todayUtc - offset * 86_400_000).toISOString().slice(0, 10), 0);
+  }
   for (const session of sessionRows) {
     const day = BERLIN_DAY.format(new Date(session.started_at));
-    byDay.set(day, (byDay.get(day) ?? 0) + 1);
+    if (byDay.has(day)) byDay.set(day, (byDay.get(day) ?? 0) + 1);
   }
   const answers = feedback.data ?? [];
   const yes = answers.filter(a => a.answer === 'yes').length;
@@ -45,7 +50,7 @@ export async function loadAnalytics(): Promise<AnalyticsSummary> {
   const returning = matured.filter(v => sessionRows.filter(s => s.visitor_id === v.id).length > 1).length;
   return {
     weeklySessions: sessionRows.filter(s => new Date(s.started_at).getTime() >= weekAgo).length,
-    dailySessions: [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-14).map(([day, count]) => ({ day, count })),
+    dailySessions: [...byDay.entries()].map(([day, count]) => ({ day, count })),
     conversion: rate(withResults, sessionRows.length),
     clickThrough: rate(clicked, withResults),
     matchRate: rate(yes, yes + no),

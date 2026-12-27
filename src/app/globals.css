@@ -1,3 +1,6 @@
+@import "tailwindcss/theme.css" prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+
 :root {
   --bg-page: #f6f2ea;
   --bg-surface: #fff;

@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { adminAccess } from '../../../lib/admin/authorize';
 import { loadAnalytics } from '../../../lib/analytics';
 import { formatRate } from '../../../lib/metrics';
+import { AnalyticsCharts } from './analytics-charts';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,6 @@ export default async function AnalyticsPage() {
       <div><dt>Published and verified platforms</dt><dd>{summary.verifiedCount}</dd></div>
       <div><dt>Suggestions this month</dt><dd>{summary.suggestionsThisMonth}</dd></div>
     </dl>
-    <section className="admin-panel"><h2>Sessions per day</h2><table className="admin-table"><thead><tr><th scope="col">Day</th><th scope="col">Sessions</th></tr></thead><tbody>{summary.dailySessions.map(row => <tr key={row.day}><td>{row.day}</td><td>{row.count}</td></tr>)}</tbody></table></section>
-    <section className="admin-panel"><h2>Most opened platforms</h2>{summary.topPlatforms.length ? <ol>{summary.topPlatforms.map(row => <li key={row.name}>{row.name} — {row.openings}</li>)}</ol> : <p className="meta">Not enough data.</p>}</section>
+    <AnalyticsCharts summary={summary} />
   </main>;
 }
