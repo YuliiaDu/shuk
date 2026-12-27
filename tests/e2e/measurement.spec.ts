@@ -25,6 +25,17 @@ test('repeat measurement is opt-in and revocable', async ({ page, context }) => 
   expect((await context.cookies()).find(value => value.name === 'shuk_visitor')?.value).toBeFalsy();
 });
 
+test('recommendations create a session when the page session is not ready', async ({ request }) => {
+  const response = await request.post('/api/discovery/recommendations', {
+    data: { journey: 'find-it', action: 'buy', categories: ['electronics'], location: 'munich', languages: [], locale: 'en' },
+  });
+  expect(response.ok()).toBe(true);
+  const body = await response.json();
+  expect(body.sessionId).toBeTruthy();
+  expect(body.cards.length).toBeGreaterThan(0);
+  expect(body.cards.every((card: { receipt?: string }) => Boolean(card.receipt))).toBe(true);
+});
+
 test('a forged receipt cannot record an opening', async ({ request }) => {
   const response = await request.post('/api/discovery/opening', { data: { receipt: 'forged.signature', eventKey: 'k1' } });
   expect(response.status()).toBe(400);

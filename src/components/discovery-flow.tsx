@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { discoveryCopy } from '../messages/discovery';
 import type { Journey, Locale, RecommendationCard, TaxonomyItem } from '../lib/discovery/types';
 
@@ -68,6 +68,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
   const [feedbackSent, setFeedbackSent] = useState(false);
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
+  const sessionRequest = useRef<Promise<string | null> | null>(null);
   const draftKey = `shuk-discovery-draft:${journey}`;
 
   useEffect(() => {
@@ -84,14 +85,21 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
       }
       setDraftLoaded(true);
     });
-    if (draft?.sessionId) return () => { active = false; };
-    fetch('/api/discovery/session', { method: 'POST', body: JSON.stringify({ journey }) })
+    if (draft?.sessionId) {
+      sessionRequest.current = Promise.resolve(draft.sessionId);
+      return () => { active = false; };
+    }
+    sessionRequest.current = fetch('/api/discovery/session', { method: 'POST', body: JSON.stringify({ journey }) })
       .then(response => {
         if (!response.ok) throw new Error(`Session request failed with ${response.status}`);
         return response.json();
       })
-      .then(data => { if (active && data?.sessionId) setSessionId(data.sessionId); })
-      .catch(error => console.error('Could not start discovery session', error));
+      .then(data => data?.sessionId ?? null)
+      .catch(error => {
+        console.error('Could not start discovery session', error);
+        return null;
+      });
+    void sessionRequest.current.then(id => { if (active && id) setSessionId(id); });
     return () => { active = false; };
   }, [draftKey, journey]);
 
@@ -118,10 +126,11 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
     setPhase('loading');
     setErrors({});
     try {
+      const requestSessionId = sessionId ?? await sessionRequest.current;
       const response = await fetch('/api/discovery/recommendations', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ journey, action, categories: selectedCategories, location, languages: selectedLanguages, locale, sessionId }),
+        body: JSON.stringify({ journey, action, categories: selectedCategories, location, languages: selectedLanguages, locale, sessionId: requestSessionId }),
       });
       if (response.status === 422) {
         const problem = await response.json() as { fields?: FieldErrors };
@@ -130,7 +139,8 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
         return;
       }
       if (!response.ok) { setPhase('error'); return; }
-      const data = await response.json() as { cards: RecommendationCard[] };
+      const data = await response.json() as { cards: RecommendationCard[]; sessionId?: string };
+      if (data.sessionId) setSessionId(data.sessionId);
       setCards(data.cards);
       setFeedbackSent(false);
       setPhase(data.cards.length ? 'results' : 'empty');

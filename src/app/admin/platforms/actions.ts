@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminAccess } from '../../../lib/admin/authorize';
 import { savePlatform, setPlatformStatus, verifyPlatform, type PlatformInput } from '../../../lib/admin/directory';
+import { revalidateDiscoveryCatalog } from '../../../lib/discovery/catalog';
 
 async function guard() {
   const access = await adminAccess();
@@ -44,6 +45,7 @@ export async function savePlatformAction(formData: FormData) {
     restrictions,
   };
   const result = await savePlatform(input);
+  if (result.ok) revalidateDiscoveryCatalog();
   revalidatePath('/admin/platforms');
   if (input.id) revalidatePath(`/admin/platforms/${input.id}`);
   if (!result.ok) redirect(`/admin/platforms${input.id ? `/${input.id}` : ''}?error=${result.error}`);
@@ -56,6 +58,7 @@ export async function transitionAction(formData: FormData) {
   const version = Number(text(formData, 'version'));
   const command = text(formData, 'command');
   const result = command === 'verify' ? await verifyPlatform(id, version) : await setPlatformStatus(id, text(formData, 'publication'), version);
+  if (result.ok) revalidateDiscoveryCatalog();
   revalidatePath('/admin/platforms');
   revalidatePath(`/admin/platforms/${id}`);
   if (!result.ok) redirect(`/admin/platforms/${id}?error=${result.error}`);

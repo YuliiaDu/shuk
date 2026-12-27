@@ -3,7 +3,7 @@ import { DiscoveryFlow } from '../../../components/discovery-flow';
 import { loadTaxonomy } from '../../../lib/discovery/catalog';
 import { isLocale } from '../../../messages/common';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function FindItPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
