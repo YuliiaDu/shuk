@@ -33,3 +33,5 @@ Vercel functions run in `fra1` to stay close to the hosted Supabase region.
 ## Vercel deployment boundary
 
 Reuse the existing Vercel–Supabase integration. Before deploying, verify SHUK is linked at project level and Preview and Production are mapped to different Supabase environments. Set the Production Site URL and allowlist exact callback URLs on its Supabase project; configure Preview callbacks only on the non-production project. No separate API or Supabase Edge Function deployment is needed.
+
+In either discovery journey, guests can select multiple actions; a destination qualifies when it supports at least one selected action and category, subject to restrictions. Leaving categories or platform languages unselected includes all enabled choices. Platform-language choices influence ranking rather than excluding other languages. The guest interface follows the device's light or dark color preference.

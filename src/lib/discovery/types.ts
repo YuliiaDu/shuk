@@ -63,7 +63,7 @@ export type Catalog = {
 
 export type DiscoveryRequest = {
   journey: Journey;
-  action: string;
+  actions: string[];
   categories: string[];
   location: string;
   languages: string[];

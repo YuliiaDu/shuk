@@ -5,6 +5,7 @@ export const discoveryCopy = {
     passItOn: { title: 'Pass it on', step: 'Pass it on · Step 1 of 1', heading: 'What do you have?', submit: 'Show recommendations' },
     findIt: { title: 'Find it', step: 'Find it · Step 1 of 1', heading: 'What do you want to find?', submit: 'Show recommendations' },
     action: 'Action', category: 'Category', location: 'Location', platformLanguage: 'Platform language',
+    actionHint: 'Select one or more actions. A match can support any selected action.',
     categoryHint: 'Leave all unselected to search every category.',
     languageHint: 'Leave all unselected to include every language. Selected languages boost matches but never hide others.', locationHint: 'Select the area to search.',
     results: {
@@ -22,6 +23,7 @@ export const discoveryCopy = {
     passItOn: { title: 'Передати далі', step: 'Передати далі · Крок 1 з 1', heading: 'Що у вас є?', submit: 'Показати рекомендації' },
     findIt: { title: 'Знайти річ', step: 'Знайти річ · Крок 1 з 1', heading: 'Що ви хочете знайти?', submit: 'Показати рекомендації' },
     action: 'Дія', category: 'Категорія', location: 'Місце', platformLanguage: 'Мова платформи',
+    actionHint: 'Виберіть одну або кілька дій. Підійде будь-яка з вибраних дій.',
     categoryHint: 'Залиште все невибраним, щоб шукати в усіх категоріях.',
     languageHint: 'Залиште все невибраним, щоб врахувати всі мови. Вибрані мови підвищують позицію, але не приховують інші.', locationHint: 'Виберіть місце для пошуку.',
     results: {
@@ -39,6 +41,7 @@ export const discoveryCopy = {
     passItOn: { title: 'Weitergeben', step: 'Weitergeben · Schritt 1 von 1', heading: 'Was hast du?', submit: 'Empfehlungen anzeigen' },
     findIt: { title: 'Finden', step: 'Finden · Schritt 1 von 1', heading: 'Was möchtest du finden?', submit: 'Empfehlungen anzeigen' },
     action: 'Aktion', category: 'Kategorie', location: 'Ort', platformLanguage: 'Plattformsprache',
+    actionHint: 'Wähle eine oder mehrere Aktionen. Eine passende Aktion genügt.',
     categoryHint: 'Keine Auswahl bedeutet alle Kategorien.',
     languageHint: 'Keine Auswahl bedeutet alle Sprachen. Ausgewählte Sprachen verbessern die Platzierung, blenden aber keine Ergebnisse aus.', locationHint: 'Wähle den Suchbereich.',
     results: {

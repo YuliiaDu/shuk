@@ -8,7 +8,7 @@ type Props = { locale: Locale; journey: Journey; taxonomy: TaxonomyItem[] };
 
 type FieldErrors = Record<string, string>;
 type DiscoveryDraft = {
-  action: string;
+  actions: string[];
   categories: string[];
   location: string;
   languages: string[];
@@ -18,7 +18,7 @@ type DiscoveryDraft = {
 function isDiscoveryDraft(value: unknown): value is DiscoveryDraft {
   if (!value || typeof value !== 'object') return false;
   const draft = value as Partial<DiscoveryDraft>;
-  return typeof draft.action === 'string'
+  return Array.isArray(draft.actions) && draft.actions.every(item => typeof item === 'string')
     && Array.isArray(draft.categories) && draft.categories.every(item => typeof item === 'string')
     && typeof draft.location === 'string'
     && Array.isArray(draft.languages) && draft.languages.every(item => typeof item === 'string')
@@ -30,6 +30,10 @@ function readDiscoveryDraft(key: string): DiscoveryDraft | null {
     const raw = sessionStorage.getItem(key);
     if (!raw) return null;
     const value: unknown = JSON.parse(raw);
+    if (value && typeof value === 'object' && 'action' in value && !('actions' in value)) {
+      const old = value as { action?: unknown; actions?: string[] };
+      old.actions = typeof old.action === 'string' && old.action ? [old.action] : [];
+    }
     if (!isDiscoveryDraft(value)) {
       console.error('Invalid saved discovery draft');
       return null;
@@ -57,7 +61,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
   const locations = useMemo(() => taxonomy.filter(t => t.kind === 'location'), [taxonomy]);
   const languages = useMemo(() => taxonomy.filter(t => t.kind === 'language'), [taxonomy]);
 
-  const [action, setAction] = useState<string>('');
+  const [selectedActions, setSelectedActions] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [location, setLocation] = useState(locations[0]?.id ?? '');
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
@@ -77,7 +81,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
     queueMicrotask(() => {
       if (!active) return;
       if (draft) {
-        setAction(draft.action);
+        setSelectedActions(draft.actions);
         setSelectedCategories(draft.categories);
         setLocation(draft.location);
         setSelectedLanguages(draft.languages);
@@ -106,14 +110,17 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
   useEffect(() => {
     if (!draftLoaded) return;
     writeDiscoveryDraft(draftKey, {
-      action,
+      actions: selectedActions,
       categories: selectedCategories,
       location,
       languages: selectedLanguages,
       sessionId,
     });
-  }, [action, draftKey, draftLoaded, location, selectedCategories, selectedLanguages, sessionId]);
+  }, [selectedActions, draftKey, draftLoaded, location, selectedCategories, selectedLanguages, sessionId]);
 
+  function toggleAction(id: string) {
+    setSelectedActions(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]);
+  }
   function toggleCategory(id: string) {
     setSelectedCategories(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]);
   }
@@ -130,7 +137,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
       const response = await fetch('/api/discovery/recommendations', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ journey, action, categories: selectedCategories, location, languages: selectedLanguages, locale, sessionId: requestSessionId }),
+        body: JSON.stringify({ journey, actions: selectedActions, categories: selectedCategories, location, languages: selectedLanguages, locale, sessionId: requestSessionId }),
       });
       if (response.status === 422) {
         const problem = await response.json() as { fields?: FieldErrors };
@@ -179,7 +186,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
       text={text}
       phase={phase}
       cards={cards}
-      summary={[label('action', action), ...summaryCategories.map(id => label('category', id)), label('location', location), ...summaryLanguages.map(id => label('language', id))]}
+      summary={[...selectedActions.map(id => label('action', id)), ...summaryCategories.map(id => label('category', id)), label('location', location), ...summaryLanguages.map(id => label('language', id))]}
       onEdit={() => setPhase('form')}
       onOpen={recordOpening}
       feedback={{ sent: feedbackSent, pending: submittingFeedback, send: sendFeedback }}
@@ -194,8 +201,9 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
       <fieldset>
         <legend>{text.action}</legend>
         <div className="chip-grid">
-          {actions.map(item => <button key={item.id} type="button" className="chip" aria-pressed={action === item.id} onClick={() => setAction(item.id)}>{item.labels[locale]}</button>)}
+          {actions.map(item => <button key={item.id} type="button" className="chip" aria-pressed={selectedActions.includes(item.id)} onClick={() => toggleAction(item.id)}>{item.labels[locale]}</button>)}
         </div>
+        <p className="hint">{text.actionHint}</p>
         {errors.action && <p className="field-error">{errors.action}</p>}
       </fieldset>
       <fieldset>

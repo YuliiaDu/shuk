@@ -92,3 +92,21 @@ test('ranking weights reject a zero language weight', async ({ page }) => {
   await page.getByRole('button', { name: 'Save weights' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
 });
+
+test('filter controls align and capability groups preserve selected pairs', async ({ page }) => {
+  await signIn(page);
+  const filter = page.locator('.admin-filters');
+  const button = filter.getByRole('button', { name: 'Filter' });
+  const input = filter.getByLabel('Search');
+  const [buttonBox, inputBox] = await Promise.all([button.boundingBox(), input.boundingBox()]);
+  expect(Math.abs((buttonBox!.y + buttonBox!.height) - (inputBox!.y + inputBox!.height))).toBeLessThanOrEqual(1);
+  await page.goto('/admin/platforms/new');
+  const group = page.locator('details.admin-capability-action').filter({ has: page.locator('summary', { hasText: 'Sell' }) });
+  await group.locator('summary').click();
+  const kids = group.getByLabel('Kids & Baby');
+  await kids.check();
+  await expect(kids).toBeChecked();
+  await group.locator('summary').click();
+  const values = await page.locator('form.admin-card').evaluate((form: HTMLFormElement) => new FormData(form).getAll('capability'));
+  expect(values).toContain('sell|kids|');
+});

@@ -1,4 +1,5 @@
 import { savePlatformAction } from './actions';
+import './platforms-admin.css';
 
 type Option = { id: string; labels: { en: string }; journey?: string | null };
 type PlatformRow = {
@@ -23,11 +24,16 @@ export function PlatformForm({ platform, options, capabilities = [], restriction
     {(['en', 'uk', 'de'] as const).map(locale => <div className="field" key={locale}><label htmlFor={`description_${locale}`}>Description ({locale === 'uk' ? 'UA' : locale.toUpperCase()})</label><textarea id={`description_${locale}`} name={`description_${locale}`} defaultValue={platform?.descriptions?.[locale]} required rows={3} /></div>)}
     <div className="field"><label htmlFor="location">Location</label><select id="location" name="location" defaultValue={options.locations[0]?.id}>{options.locations.map(item => <option key={item.id} value={item.id}>{item.labels.en}</option>)}</select></div>
     <fieldset><legend>Languages</legend>{options.languages.map(item => <label key={item.id}><input type="checkbox" name="language" value={item.id} defaultChecked={languages.includes(item.id)} /> {item.labels.en}</label>)}</fieldset>
-    <fieldset><legend>Actions and categories</legend>
-      {options.actions.map(action => <div key={action.id}><strong>{action.labels.en}</strong>{options.categories.map(category => {
-        const existing = capabilities.find(c => c.action_id === action.id && c.category_id === category.id);
-        return <label key={category.id}><input type="checkbox" name="capability" value={`${action.id}|${category.id}|${existing?.destination ?? ''}`} defaultChecked={Boolean(existing)} /> {category.labels.en}</label>;
-      })}</div>)}
+    <fieldset className="admin-capabilities"><legend>Actions and categories</legend>
+      <p className="meta">Expand an action to select its categories.</p>
+      {options.actions.map(action => <details className="admin-capability-action" key={action.id} open={capabilities.some(c => c.action_id === action.id)}>
+        <summary>{action.labels.en}</summary>
+        <div className="admin-capability-categories">{options.categories.map(category => {
+          const existing = capabilities.find(c => c.action_id === action.id && c.category_id === category.id);
+          return <label className="admin-capability-chip" key={category.id}><input type="checkbox" name="capability" value={`${action.id}|${category.id}|${existing?.destination ?? ''}`} defaultChecked={Boolean(existing)} /><span>{category.labels.en}</span></label>;
+        })}</div>
+      </details>)}
+      {capabilities.filter(c => !options.actions.some(a => a.id === c.action_id) || !options.categories.some(category => category.id === c.category_id)).map(c => <input key={`${c.action_id}|${c.category_id}`} type="hidden" name="capability" value={`${c.action_id}|${c.category_id}|${c.destination ?? ''}`} />)}
     </fieldset>
     <fieldset><legend>Restrictions</legend>
       {restrictions.map((restriction, index) => <span key={index}><input type="hidden" name="restriction" value={`${restriction.action_id ?? ''}|${restriction.category_id ?? ''}|${restriction.impact}|${restriction.subtype_note ?? ''}|${restriction.explanations.en}|${restriction.explanations.uk}|${restriction.explanations.de}`} /></span>)}

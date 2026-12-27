@@ -50,3 +50,30 @@ test('the language control uses roving keyboard focus and Enter confirmation', a
   await expect(page).toHaveURL(/\/uk$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
 });
+
+test('multiple actions stay selected and use OR matching', async ({ page }) => {
+  await page.route('**/api/discovery/recommendations', async route => {
+    const body = route.request().postDataJSON();
+    expect(body.actions).toEqual(['buy', 'find-swap']);
+    await route.fulfill({ json: { cards: [], count: 0 } });
+  });
+  await page.goto('/en/find-it');
+  await page.getByRole('button', { name: 'Buy', exact: true }).click();
+  await page.getByRole('button', { name: 'Swap option', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Buy', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Swap option', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Show recommendations' }).click();
+  await expect(page.locator('.summary-chips')).toContainText('Buy');
+  await expect(page.locator('.summary-chips')).toContainText('Swap option');
+});
+
+test('dark search chips retain accessible selected and unselected states', async ({ page, accessibility }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/en/find-it');
+  const chip = page.getByRole('button', { name: 'Buy', exact: true });
+  await expect(chip).toHaveCSS('color', 'rgb(242, 245, 235)');
+  await chip.click();
+  await expect(chip).toHaveCSS('background-color', 'rgb(215, 240, 90)');
+  await expect(chip).toHaveCSS('color', 'rgb(22, 33, 28)');
+  expect((await accessibility.analyze()).violations).toEqual([]);
+});

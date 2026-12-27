@@ -196,3 +196,36 @@ a { color: inherit; }
   .admin-table--fixed th:first-child, .admin-table--fixed td:first-child { min-width: 220px; }
   .admin-table--fixed td:nth-child(4), .admin-table--fixed td:nth-child(5) { white-space: normal; }
 }
+
+@media (prefers-color-scheme: dark) {
+  html:has(.guest-shell) {
+    color-scheme: dark;
+    --bg-page: #101b17;
+    --bg-surface: #1d2b25;
+    --bg-surface-2: #34443c;
+    --text-primary: #f2f5eb;
+    --text-secondary: #c8d1c5;
+    --border-control: #aab8aa;
+    --border-subtle: #526357;
+    --selected-bg: #d7f05a;
+    --selected-text: #16211c;
+    --accent-default: #a95094;
+    --accent-hover: #913e7f;
+    --status-verified-bg: #244e3a;
+    --status-verified-text: #d8ebdd;
+    --status-restriction-bg: #592623;
+    --status-restriction-border: #ffaba2;
+    --status-restriction-text: #ffaba2;
+  }
+  .guest-shell .chip[aria-pressed="true"], .guest-shell .chip[aria-pressed="true"]:hover,
+  .guest-shell .language-switch button[aria-checked="true"] {
+    background: var(--selected-bg); border-color: var(--selected-bg); color: var(--selected-text);
+  }
+  .guest-shell .step-tag, .guest-shell .summary-chips li, .guest-shell .instructions li span { color: #16211c; }
+  .guest-shell .journey--pass, .guest-shell .journey--find { color: #16211c; }
+  .guest-shell .journey--pass { color: #fff; }
+  .guest-shell .action-link--light { background: #fff; color: #16211c; }
+  .guest-shell .action-link--dark { background: #16211c; color: #fff; }
+  .guest-shell .tag, .guest-shell .status--needs_check, .guest-shell .status--unverified { background: var(--bg-surface-2); color: var(--text-primary); }
+  .guest-shell .status--verified { background: var(--status-verified-bg); color: var(--status-verified-text); }
+}

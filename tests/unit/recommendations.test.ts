@@ -25,11 +25,11 @@ const platform = (overrides: Partial<Platform>): Platform => ({
   capabilities: [{ action: 'give', category: 'kids', destination: null }], restrictions: [], ...overrides,
 });
 
-const request = { journey: 'pass-it-on' as const, action: 'give', categories: ['kids'], location: 'munich', languages: ['uk'], locale: 'en' as const };
+const request = { journey: 'pass-it-on' as const, actions: ['give'], categories: ['kids'], location: 'munich', languages: ['uk'], locale: 'en' as const };
 const catalog = (platforms: Platform[], weights = { category: 4, locality: 3, language: 2, verification: 1 }): Catalog => ({ weights, platforms, taxonomy });
 
 test('rejects an action from the wrong journey', () => {
-  assert.equal(parseDiscoveryRequest({ ...request, action: 'receive' }, taxonomy).ok, false);
+  assert.equal(parseDiscoveryRequest({ ...request, actions: ['receive'] }, taxonomy).ok, false);
 });
 
 test('empty multi-selects default to every enabled category and language', () => {
@@ -86,4 +86,21 @@ test('equal scores use a stable identifier order', () => {
   const a = platform({ id: 'aaa' });
   const b = platform({ id: 'bbb' });
   assert.deepEqual(rankPlatforms(request, catalog([b, a])).map(r => r.platform.id), ['aaa', 'bbb']);
+});
+
+
+test('multiple actions match independently without duplicates or cross-action exclusions', () => {
+  const mixed = platform({ id: 'mixed', capabilities: [
+    { action: 'give', category: 'kids', destination: 'https://example.org/give' },
+    { action: 'donate', category: 'kids', destination: 'https://example.org/donate' },
+  ], restrictions: [{ action: 'give', category: 'kids', impact: 'exclude', subtypeNote: null, explanations: labels('No giving') }] });
+  const donationOnly = platform({ id: 'donation', capabilities: [{ action: 'donate', category: 'kids', destination: null }] });
+  const ranked = rankPlatforms({ ...request, actions: ['give', 'donate'] }, catalog([mixed, donationOnly]));
+  assert.deepEqual(ranked.map(row => row.platform.id).sort(), ['donation', 'mixed']);
+  assert.equal(ranked.find(row => row.platform.id === 'mixed')?.matchedCapability.action, 'donate');
+});
+
+test('rejects duplicate or wrong-journey actions', () => {
+  assert.equal(parseDiscoveryRequest({ ...request, actions: ['give', 'give'] }, taxonomy).ok, false);
+  assert.equal(parseDiscoveryRequest({ ...request, actions: ['give', 'receive'] }, taxonomy).ok, false);
 });

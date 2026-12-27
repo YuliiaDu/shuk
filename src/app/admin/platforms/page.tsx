@@ -1,3 +1,4 @@
+import './platforms-admin.css';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { adminAccess } from '../../../lib/admin/authorize';

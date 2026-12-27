@@ -1,0 +1,10 @@
+.admin-filters .text-button { align-self: flex-end; }
+
+.admin-card .admin-capabilities { gap: var(--space-3); }
+.admin-capabilities .meta { margin: 0; }
+.admin-capability-action { border: 1px solid var(--border-subtle); border-radius: var(--radius-field); }
+.admin-capability-action summary { cursor: pointer; font-weight: 600; padding: var(--space-3); min-height: 44px; }
+.admin-capability-action summary:focus-visible, .admin-capability-chip:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.admin-capability-categories { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); }
+.admin-capability-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-field); cursor: pointer; }
+.admin-capability-chip:has(input:checked) { background: var(--selected-bg); color: var(--selected-text); }
