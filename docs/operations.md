@@ -36,10 +36,16 @@ Migrations are append-only and timestamp-ordered. Seeds delete and recreate fixt
 
 ## Administrator provisioning
 
-1. Invite the address with the Supabase admin API and `redirectTo` pointing at `https://<deployment>/admin/accept-invite`. Public signup is disabled.
-2. Insert `admin_memberships(user_id, active = true)` for that user.
+Hosted Supabase's built-in email service is rate-limited and unsuitable for production invites. Generate the link locally instead; it creates the user, grants membership and prints a single-use URL:
 
-The invitee opens the email link, chooses a password on `/admin/accept-invite`, and lands on `/admin/platforms`. Day-to-day login is at `/admin/sign-in`. Every private page and RPC rechecks membership; RLS enforces access again.
+```sh
+source .env.local
+npm run admin:link -- someone@example.com
+```
+
+Send that URL over a private channel. It expires after `auth.email.otp_expiry` (24 hours here) and works once. Re-running the script issues a fresh link for an existing account and never changes an existing password. Public signup is disabled, so this is the only way in.
+
+The recipient opens the generated link, chooses a password on `/admin/accept-invite`, and lands on `/admin/platforms`. Day-to-day login is at `/admin/sign-in`. Every private page and RPC rechecks membership; RLS enforces access again.
 
 `import:launch-directory` writes with the service role but is not an identity: publishing or verifying still requires a signed-in member. Never grant membership from client code or user metadata.
 
