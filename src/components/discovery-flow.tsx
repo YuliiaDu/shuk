@@ -161,13 +161,15 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
   }
 
   const label = (kind: string, id: string) => taxonomy.find(t => t.kind === kind && t.id === id)?.labels[locale] ?? id;
+  const summaryCategories = selectedCategories.length ? selectedCategories : categories.map(item => item.id);
+  const summaryLanguages = selectedLanguages.length ? selectedLanguages : languages.map(item => item.id);
 
   if (phase !== 'form' && phase !== 'loading') {
     return <Results
       text={text}
       phase={phase}
       cards={cards}
-      summary={[label('action', action), ...selectedCategories.map(id => label('category', id)), label('location', location), ...selectedLanguages.map(id => label('language', id))]}
+      summary={[label('action', action), ...summaryCategories.map(id => label('category', id)), label('location', location), ...summaryLanguages.map(id => label('language', id))]}
       onEdit={() => setPhase('form')}
       onOpen={recordOpening}
       feedback={{ sent: feedbackSent, pending: submittingFeedback, send: sendFeedback }}
@@ -191,6 +193,7 @@ export function DiscoveryFlow({ locale, journey, taxonomy }: Props) {
         <div className="chip-grid">
           {categories.map(item => <button key={item.id} type="button" className="chip" aria-pressed={selectedCategories.includes(item.id)} onClick={() => toggleCategory(item.id)}>{item.labels[locale]}</button>)}
         </div>
+        <p className="hint">{text.categoryHint}</p>
         {errors.categories && <p className="field-error">{errors.categories}</p>}
       </fieldset>
       <div className="field">

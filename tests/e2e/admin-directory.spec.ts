@@ -28,6 +28,15 @@ test('guests are redirected away from admin pages', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
 
+test('the admin root redirects guests to sign in and admins to platforms', async ({ page }) => {
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/sign-in$/);
+  await signIn(page);
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/platforms$/);
+  await expect(page.getByRole('heading', { name: 'Platforms' })).toBeVisible();
+});
+
 test('anonymous database clients cannot read private catalog tables', async ({ request }) => {
   const { url, key } = credentials();
   const response = await request.get(`${url}/rest/v1/platforms?select=id`, { headers: { apikey: key, authorization: `Bearer ${key}` } });

@@ -32,8 +32,17 @@ test('rejects an action from the wrong journey', () => {
   assert.equal(parseDiscoveryRequest({ ...request, action: 'receive' }, taxonomy).ok, false);
 });
 
-test('requires at least one enabled category', () => {
-  assert.equal(parseDiscoveryRequest({ ...request, categories: [] }, taxonomy).ok, false);
+test('empty multi-selects default to every enabled category and language', () => {
+  const result = parseDiscoveryRequest({ ...request, categories: [], languages: [] }, taxonomy);
+  assert.deepEqual(result, {
+    ok: true,
+    value: { ...request, categories: ['kids', 'fashion'], languages: ['uk', 'de'] },
+  });
+});
+
+test('explicit invalid multi-select values are still rejected', () => {
+  assert.equal(parseDiscoveryRequest({ ...request, categories: ['unknown'] }, taxonomy).ok, false);
+  assert.equal(parseDiscoveryRequest({ ...request, languages: ['uk', 'uk'] }, taxonomy).ok, false);
 });
 
 test('excludes platforms without matching action or category', () => {

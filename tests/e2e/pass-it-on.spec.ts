@@ -32,9 +32,20 @@ test('editing the search preserves criteria', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Kids & Baby', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('missing required choices explain what to fix', async ({ page }) => {
+test('missing required action is explained without requiring multi-select chips', async ({ page }) => {
   await page.goto('/en/pass-it-on');
   await page.getByRole('button', { name: 'Show recommendations' }).click();
   await expect(page.getByText('Choose an action for this journey')).toBeVisible();
-  await expect(page.getByText('Choose at least one category')).toBeVisible();
+  await expect(page.getByText('Choose at least one category')).toHaveCount(0);
+});
+
+test('empty category and language selections apply all enabled options', async ({ page }) => {
+  await page.goto('/en/pass-it-on');
+  await page.getByRole('button', { name: 'Give away', exact: true }).click();
+  await page.getByRole('button', { name: 'Show recommendations' }).click();
+  await expect(page.locator('.summary-chips li')).toHaveCount(13);
+  await expect(page.locator('.summary-chips')).toContainText('Kids & Baby');
+  await expect(page.locator('.summary-chips')).toContainText('Everything Else');
+  await expect(page.locator('.summary-chips')).toContainText('English');
+  await expect(page.locator('.summary-chips')).toContainText('Russian');
 });
