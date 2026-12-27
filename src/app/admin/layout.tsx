@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { Onest } from 'next/font/google';
+import { adminAccess } from '../../lib/admin/authorize';
+import { AdminChrome } from './admin-chrome';
 import '../globals.css';
+
+const onest = Onest({ subsets: ['latin', 'cyrillic'], variable: '--font-onest' });
 
 export const metadata: Metadata = { title: 'SHUK admin' };
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <html lang="en"><body><div className="admin-shell">
-    <header className="admin-header"><span className="wordmark">SHUK admin</span><nav className="admin-nav" aria-label="Admin">
-      <Link href="/admin/platforms">Platforms</Link>
-      <Link href="/admin/taxonomy">Taxonomy</Link>
-      <Link href="/admin/ranking">Ranking</Link>
-      <Link href="/admin/suggestions">Suggestions</Link>
-      <Link href="/admin/feedback">Feedback</Link>
-      <Link href="/admin/analytics">Analytics</Link>
-    </nav></header>
-    {children}
-  </div></body></html>;
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  let pending = 0;
+  const access = await adminAccess();
+  if (access.status === 200) {
+    const { count } = await access.db.from('suggestions').select('id', { count: 'exact', head: true }).eq('status', 'pending');
+    pending = count ?? 0;
+  }
+  return <html lang="en" className={onest.variable}><body><div className="admin-shell"><AdminChrome suggestions={pending}>{children}</AdminChrome></div></body></html>;
 }

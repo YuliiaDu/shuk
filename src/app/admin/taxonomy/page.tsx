@@ -10,10 +10,11 @@ export default async function TaxonomyPage({ searchParams }: { searchParams: Pro
   const { saved, error } = await searchParams;
   const { data } = await access.db.from('taxonomy').select('kind,id,labels,enabled,journey').order('kind').order('id');
   return <main className="admin-main">
-    <h1>Taxonomy</h1>
+    <header className="admin-page-head"><h1>Taxonomy</h1></header>
+    <p className="meta">Categories, actions, locations, platform languages and types. Disabling a term hides it from new guest requests.</p>
     {saved && <p role="status" className="notice">Saved.</p>}
     {error && <p role="alert" className="field-error">{error.replaceAll('_', ' ').toLowerCase()}</p>}
-    <table className="admin-table">
+    <div className="admin-panel admin-scroll"><table className="admin-table">
       <caption className="sr-only">Managed terms</caption>
       <thead><tr><th scope="col">Kind</th><th scope="col">Term</th><th scope="col">Labels and state</th></tr></thead>
       <tbody>{(data ?? []).map(row => <tr key={`${row.kind}:${row.id}`}>
@@ -28,6 +29,6 @@ export default async function TaxonomyPage({ searchParams }: { searchParams: Pro
           <button className="text-button" type="submit">Save {row.id}</button>
         </form></td>
       </tr>)}</tbody>
-    </table>
+    </table></div>
   </main>;
 }

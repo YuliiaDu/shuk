@@ -10,7 +10,7 @@ export default async function AnalyticsPage() {
   if (access.status !== 200) redirect('/admin/sign-in');
   const summary = await loadAnalytics();
   return <main className="admin-main">
-    <h1>Analytics</h1>
+    <header className="admin-page-head"><h1>Analytics</h1></header>
     <p className="meta">Europe/Berlin periods. A rate shows “Not enough data” when its denominator is zero.</p>
     <dl className="admin-metrics">
       <div><dt>Recommendation sessions, last 7 days</dt><dd>{summary.weeklySessions}</dd></div>
@@ -21,7 +21,7 @@ export default async function AnalyticsPage() {
       <div><dt>Published and verified platforms</dt><dd>{summary.verifiedCount}</dd></div>
       <div><dt>Suggestions this month</dt><dd>{summary.suggestionsThisMonth}</dd></div>
     </dl>
-    <section className="admin-card"><h2>Sessions per day</h2><table className="admin-table"><thead><tr><th scope="col">Day</th><th scope="col">Sessions</th></tr></thead><tbody>{summary.dailySessions.map(row => <tr key={row.day}><td>{row.day}</td><td>{row.count}</td></tr>)}</tbody></table></section>
-    <section className="admin-card"><h2>Most opened platforms</h2>{summary.topPlatforms.length ? <ol>{summary.topPlatforms.map(row => <li key={row.name}>{row.name} — {row.openings}</li>)}</ol> : <p className="meta">Not enough data.</p>}</section>
+    <section className="admin-panel"><h2>Sessions per day</h2><table className="admin-table"><thead><tr><th scope="col">Day</th><th scope="col">Sessions</th></tr></thead><tbody>{summary.dailySessions.map(row => <tr key={row.day}><td>{row.day}</td><td>{row.count}</td></tr>)}</tbody></table></section>
+    <section className="admin-panel"><h2>Most opened platforms</h2>{summary.topPlatforms.length ? <ol>{summary.topPlatforms.map(row => <li key={row.name}>{row.name} — {row.openings}</li>)}</ol> : <p className="meta">Not enough data.</p>}</section>
   </main>;
 }

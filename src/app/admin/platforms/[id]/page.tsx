@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { adminAccess } from '../../../../lib/admin/authorize';
 import { PlatformForm } from '../PlatformForm';
@@ -23,7 +24,7 @@ export default async function EditPlatform({ params, searchParams }: { params: P
   ]);
   if (!platform.data) redirect('/admin/platforms');
   return <main className="admin-main">
-    <h1>Edit platform</h1>
+    <header className="admin-page-head"><h1>{platform.data.name}</h1><Link className="text-button" href="/admin/platforms">Back to platforms</Link></header>
     {saved && <p role="status" className="notice">Saved.</p>}
     {error && <p role="alert" className="field-error">{error.replaceAll('_', ' ').toLowerCase()}</p>}
     <div className="status-panel">

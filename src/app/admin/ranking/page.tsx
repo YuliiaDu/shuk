@@ -16,7 +16,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
     ['verification', 'Verified status', data?.verification_weight],
   ] as const;
   return <main className="admin-main">
-    <h1>Ranking weights</h1>
+    <header className="admin-page-head"><h1>Ranking weights</h1></header>
     <p className="meta">Weights change order only. They never make an ineligible platform eligible. Language weight must stay between 1 and 10.</p>
     {saved && <p role="status" className="notice">Saved.</p>}
     {error && <p role="alert" className="field-error">{error.replaceAll('_', ' ').toLowerCase()}</p>}

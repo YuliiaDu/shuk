@@ -11,7 +11,7 @@ export default async function SuggestionsPage({ searchParams }: { searchParams: 
   const { saved, error } = await searchParams;
   const { data } = await access.db.from('suggestions').select('id,name,url,type_id,categories,languages,comment,status,submitted_at,draft_platform_id').order('submitted_at');
   return <main className="admin-main">
-    <h1>Suggestions</h1>
+    <header className="admin-page-head"><h1>Suggestions</h1></header>
     {saved && <p role="status" className="notice">Decision recorded.</p>}
     {error && <p role="alert" className="field-error">{error.replaceAll('_', ' ').toLowerCase()}</p>}
     <ul className="admin-list">{(data ?? []).map(row => <li key={row.id} className="admin-card">
