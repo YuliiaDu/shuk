@@ -264,7 +264,7 @@ function Results({ text, phase, cards, summary, onEdit, onOpen, feedback, cardLo
             <p className="why"><strong>{text.results.why}</strong> {card.description}</p>
             <p className="meta">{card.reason}</p>
             <p className="meta">{text.results.coverage} {card.coverageLabel} · {text.results.languages} {card.languagesLabel}</p>
-            {card.restrictions.map(restriction => <p key={restriction.text} className={restriction.impact === 'exclude' ? 'notice notice--restriction' : 'notice'}>{text.results.restriction} {restriction.text}</p>)}
+            {card.restrictions.map(restriction => <p key={restriction.text} className="notice notice--restriction"><span aria-hidden="true">!</span> <span>{text.results.restriction} {restriction.text}</span></p>)}
             <a className="primary-button open-link" href={card.destination} target="_blank" rel="external noopener noreferrer" onClick={() => onOpen(card)}>
               {text.results.openOn} {card.name} <span aria-hidden="true">↗</span><span className="sr-only">{text.results.opensNew}</span>
             </a>

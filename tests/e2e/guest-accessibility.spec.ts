@@ -17,6 +17,19 @@ for (const viewport of [{ width: 320, height: 760 }, { width: 393, height: 852 }
   });
 }
 
+test('restriction and warning notices use the red treatment', async ({ page, accessibility }) => {
+  await page.goto('/en/pass-it-on');
+  await page.getByRole('button', { name: 'Donate', exact: true }).click();
+  await page.getByRole('button', { name: 'Fashion', exact: true }).click();
+  await page.getByRole('button', { name: 'Show recommendations' }).click();
+  const notice = page.locator('.recommendation .notice--restriction').first();
+  await expect(notice).toBeVisible();
+  await expect(notice.locator('[aria-hidden="true"]')).toHaveText('!');
+  await expect(notice).toHaveCSS('background-color', 'rgb(253, 227, 224)');
+  await expect(notice).toHaveCSS('border-color', 'rgb(179, 38, 30)');
+  expect((await accessibility.analyze()).violations).toEqual([]);
+});
+
 test('the home page exposes one language control with full names', async ({ page }) => {
   await page.goto('/en');
   await expect(page.getByRole('navigation', { name: 'Interface language' })).toBeVisible();

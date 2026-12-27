@@ -18,6 +18,7 @@
   --status-verified-bg: #d8ebdd;
   --status-verified-text: #1b5a44;
   --status-restriction-bg: #fde3e0;
+  --status-restriction-border: #b3261e;
   --status-restriction-text: #b3261e;
   --radius-card: 24px;
   --radius-field: 14px;
@@ -105,7 +106,8 @@ a { color: inherit; }
 .status--needs_check, .status--unverified { background: #ece6d9; color: var(--text-secondary); }
 .why { font-size: .875rem; line-height: 1.571; }
 .notice { border-left: 3px solid var(--text-secondary); padding-left: var(--space-2); font-size: .875rem; }
-.notice--restriction { border: 1px solid #b3261e; border-radius: 10px; background: #fde3e0; color: #8b1d17; padding: var(--space-2); }
+.notice.notice--restriction { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; border: var(--stroke-default) solid var(--status-restriction-border); border-radius: var(--radius-field); background: var(--status-restriction-bg); color: var(--text-primary); padding: var(--space-2) var(--space-3); }
+.notice--restriction > [aria-hidden="true"] { flex: 0 0 auto; color: var(--status-restriction-text); font-weight: 600; }
 .state-card { display: grid; gap: var(--space-4); background: var(--bg-surface); border-radius: var(--radius-card); padding: var(--space-5); }
 .state-card h1 { font-size: 1.5rem; }
 .feedback-panel { display: grid; gap: var(--space-3); background: var(--bg-surface); border-radius: var(--radius-card); padding: var(--space-4); }
