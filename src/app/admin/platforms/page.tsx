@@ -46,7 +46,7 @@ export default async function PlatformsPage({ searchParams }: { searchParams: Pr
     <div className="admin-panel admin-scroll">
       <table className="admin-table admin-table--fixed">
         <caption className="sr-only">Platform directory</caption>
-        <colgroup><col /><col style={{ width: '17%' }} /><col style={{ width: '20%' }} /><col style={{ width: '12%' }} /><col style={{ width: '15%' }} /><col style={{ width: '8%' }} /></colgroup>
+        <colgroup><col /><col style={{ width: '17%' }} /><col style={{ width: '21%' }} /><col style={{ width: '11%' }} /><col style={{ width: '15%' }} /><col style={{ width: '8%' }} /></colgroup>
         <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Type</th><th scope="col">Languages</th><th scope="col">Last checked</th><th scope="col"><span className="sr-only">Edit</span></th></tr></thead>
         <tbody>{(data ?? []).map(row => <tr key={row.id}>
           <th scope="row">{row.name}</th>
